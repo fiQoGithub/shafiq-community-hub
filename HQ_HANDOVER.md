@@ -1,0 +1,20 @@
+# HQ Handover — Shafiq Community Hub v0.3
+2 December 2026. Draft for HQ; not automatically posted to a separate chat.
+
+## Strategic identity
+MY · SG. Singapore-first audience, long-term equal SG/MY participation. Community value, feedback and useful tools before commercial activity. Personal brand Shafiq Hussein. LinkedIn portfolio deferred until demonstrated.
+
+## Four modules
+1. PHV: hirer–relief shift handover and shared-expense records; real operational reference is Shafiq and Mr Lim. Fuel-cycle reconciliation and shared private accounts require further development. Surge Hunter remains long-term concept.
+2. Eczema Fighters: anonymized parent experiences and moderated questions. Separate lived experience from evidence-based care. No sale or private health data sharing. Mummybrand collaboration and Malaysia distribution remain exploratory.
+3. MySG: public-source cross-border mobility learning and route discovery. Journey checklist is not a live route planner. Commercial transport, bookings, vendor CRM and licensed services require separate legal and technical review.
+4. Business Discovery: early-stage invitation for entrepreneurs to discuss commercial strategy, AI-enabled workflows and Malaysia opportunities. No claim of completed consultancy engagements. Logs Hub is separate professional intelligence work.
+
+## Prototype v0.3
+Static index.html with four linked modules. PHV single-shift summary and copy/download; eczema educational questions; MySG mode/destination checklist; business inquiry copy; community feedback preview. No live submissions, accounts, shared records or CRM. No deployment verified.
+
+## Data and IP guardrails
+Collect no identifiable health or children's data in prototype. No transfer of community submissions to businesses without appropriate purpose and consent. A private limited company alone does not establish compliance. GitHub Pages is public source hosting; protect proprietary/private systems in separate secure infrastructure. IPOS filing advice requires clarification of actual asset and registration type.
+
+## Immediate validation
+Upload to GitHub, test mobile links and interactive controls, check accessibility, then create an authentic TikTok walkthrough describing only verified features. Iterate based on feedback. Maintain HQ as strategy authority.
