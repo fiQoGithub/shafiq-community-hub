@@ -1,0 +1,80 @@
+name: Community V2 live verification
+on:
+  push:
+    branches: [development/community-v2]
+    paths: ['.github/workflows/community-v2-live-check.yml']
+permissions:
+  contents: read
+jobs:
+  public-site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Verify published pages and enquiry controls
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const base = 'https://fiqogithub.github.io/shafiq-community-hub/';
+          (async()=>{
+            const browser = await chromium.launch({headless:true});
+            try {
+              const context = await browser.newContext({viewport:{width:390,height:850},permissions:['clipboard-read','clipboard-write']});
+              const page = await context.newPage();
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              let ready=false;
+              for(let i=0;i<12;i++){
+                const response=await page.goto(base+'?verify=v2-'+Date.now());
+                if(response.ok() && await page.locator('.pillar-grid h3').count()===4){ready=true;break;}
+                await page.waitForTimeout(5000);
+              }
+              assert.ok(ready,'Published V2 homepage not available');
+              assert.deepEqual(await page.locator('.pillar-grid h3').allTextContents(),['Property Matters','Explore Malaysia','Spotlight','Meet Shafiq']);
+              console.log('Public homepage and pillar order verified');
+              for (const path of ['property-matters.html','gelang-patah.html','professional-portfolio.html']){
+                const response=await page.goto(base+path);
+                assert.equal(response.status(),200,path);
+                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow');
+                console.log('Public page verified: '+path);
+              }
+              await page.goto(base);
+              await page.locator('.pillar-grid a[href="property-matters.html"]').click();
+              await page.waitForURL('**/property-matters.html');
+              await page.goto(base);
+              await page.locator('.pillar-grid a[href="gelang-patah.html"]').click();
+              await page.waitForURL('**/gelang-patah.html');
+              await page.goto(base);
+              await page.locator('.pillar-grid a[href="#spotlight"]').click();
+              assert.equal(new URL(page.url()).hash,'#spotlight');
+              await page.locator('.pillar-grid a[href="#about"]').click();
+              assert.equal(new URL(page.url()).hash,'#about');
+              await page.locator('[data-answer="1"]').click();
+              assert.match(await page.locator('#feedback').textContent(),/Correct/);
+              console.log('Public navigation and existing quiz verified');
+              await page.goto(base+'gelang-patah.html#interest');
+              assert.equal(await page.locator('#interest-form').evaluate(f=>f.checkValidity()),false);
+              await page.locator('#interest-name').fill('Synthetic QA');
+              await page.locator('#interest-day').selectOption('Thursday');
+              await page.locator('#interest-contact').fill('qa@example.invalid');
+              await page.locator('#interest-consent').check();
+              assert.equal(await page.locator('#interest-form').evaluate(f=>f.checkValidity()),true);
+              await page.locator('#copy-interest').click();
+              await page.waitForFunction(()=>document.getElementById('interest-status').textContent.includes('Enquiry copied'));
+              const copied=await page.evaluate(()=>navigator.clipboard.readText());
+              assert.match(copied,/Synthetic QA/);assert.match(copied,/Thursday/);
+              const script=await page.locator('script').allTextContents();
+              assert.ok(script.join(' ').includes('mailto:mohamed.shafiq@gmail.com?subject='));
+              console.log('Live enquiry validation, clipboard output and email destination verified; no real email sent');
+              assert.deepEqual(errors,[]);
+              await context.close();
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
