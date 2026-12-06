@@ -1,0 +1,33 @@
+name: Explore Malaysia public verification
+on:
+  push:
+    branches: [development/gentlemen-massage-copy]
+    paths: ['.github/workflows/explore-malaysia-live.yml']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - name: Verify public customer messaging
+        shell: bash
+        run: |
+          base=https://fiqogithub.github.io/shafiq-community-hub
+          ready=0
+          for attempt in {1..36}; do
+            if curl -fsSL "$base/gelang-patah.html?verify=explore-$attempt" -o /tmp/trip.html && grep -Fq 'Traditional Hot Stone Massage for Gentlemen in Gelang Patah' /tmp/trip.html && grep -Fq 'Traditional Men’s Massage Therapist' /tmp/trip.html; then ready=1; break; fi
+            sleep 5
+          done
+          test "$ready" = 1
+          grep -Fq 'Mr Anuar' /tmp/trip.html
+          grep -Fq 'S$300' /tmp/trip.html
+          grep -Fq 'interest-price' /tmp/trip.html
+          grep -Fq 'PRICE-YES' /tmp/trip.html
+          grep -Fq 'GENERAL' /tmp/trip.html
+          grep -Fq 'A MySG initiative under Explore Malaysia.' /tmp/trip.html
+          curl -fsSL "$base/?verify=explore" -o /tmp/home.html
+          grep -Fq 'Traditional Hot Stone Massage for Gentlemen in Gelang Patah' /tmp/home.html
+          curl -fsSL "$base/assets/mysg-gelang-patah-signature-trip.pdf" -o /tmp/trip.pdf
+          head -c 8 /tmp/trip.pdf | grep -q '%PDF-1.4'
+          echo 'Live Explore Malaysia messaging, enquiry controls and PDF link verified'
