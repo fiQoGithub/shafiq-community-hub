@@ -1,0 +1,59 @@
+name: Explore Malaysia live attribution verification
+on:
+  push:
+    branches: [development/explore-attribution]
+    paths: ['.github/workflows/explore-attribution-live.yml']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Verify public campaign enquiry flow
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          const base='https://fiqogithub.github.io/shafiq-community-hub/gelang-patah.html';
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              const context=await browser.newContext({viewport:{width:390,height:850},permissions:['clipboard-read','clipboard-write']});
+              const page=await context.newPage();
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              let ready=false;
+              for(let i=0;i<36;i++){
+                const response=await page.goto(base+'?utm_source=tiktok&verify='+i);
+                if(response.ok() && await page.evaluate(()=>typeof channel!=='undefined' && channel==='tiktok')){ready=true;break;}
+                await page.waitForTimeout(5000);
+              }
+              assert.ok(ready,'Public attribution code not available');
+              for(const [query,source,price,category] of [['?utm_source=tiktok','TIKTOK','yes','PRICE-YES'],['?utm_source=whatsapp','WHATSAPP','maybe','GENERAL'],['?utm_source=facebook','FACEBOOK','yes','PRICE-YES'],['?utm_source=instagram','INSTAGRAM','yes','PRICE-YES'],['?utm_source=unknown','DIRECT','maybe','GENERAL'],['','DIRECT','yes','PRICE-YES']]){
+                await page.goto(base+query);
+                await page.locator('#interest-name').fill('Synthetic QA');
+                await page.locator('#interest-day').selectOption('Tuesday');
+                await page.locator('#interest-method').selectOption('Email');
+                await page.locator('#interest-guest').selectOption('Yes');
+                await page.locator('#interest-price').selectOption(price);
+                await page.locator('#interest-contact').fill('qa@example.invalid');
+                await page.locator('#interest-consent').check();
+                assert.equal(await page.locator('#interest-form').evaluate(f=>f.checkValidity()),true);
+                await page.locator('#copy-interest').click();
+                await page.waitForFunction(()=>document.getElementById('interest-status').textContent.includes('Enquiry copied'));
+                const copied=await page.evaluate(()=>navigator.clipboard.readText());
+                assert.ok(copied.includes('['+category+'] [SOURCE-'+source+']'),copied);
+                console.log('Live attribution verified: '+source+' / '+category);
+              }
+              assert.deepEqual(errors,[]);
+              console.log('No customer data submitted and no emails sent.');
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
