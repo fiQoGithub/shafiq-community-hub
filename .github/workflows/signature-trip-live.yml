@@ -1,0 +1,34 @@
+name: Signature Trip public check
+on:
+  push:
+    branches: [development/signature-trip]
+    paths: ['.github/workflows/signature-trip-live.yml']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify updated public pages and PDF
+        shell: bash
+        run: |
+          base=https://fiqogithub.github.io/shafiq-community-hub
+          for attempt in {1..15}; do
+            if curl -fsSL "$base/gelang-patah.html?v=signature-trip-$attempt" -o /tmp/trip.html && grep -q 'interest-price' /tmp/trip.html; then break; fi
+            sleep 5
+          done
+          grep -q 'S\$300' /tmp/trip.html
+          grep -q 'PRICE-YES' /tmp/trip.html
+          grep -q 'GENERAL' /tmp/trip.html
+          grep -q 'interest-guest' /tmp/trip.html
+          grep -q 'interest-method' /tmp/trip.html
+          grep -q 'interest-area' /tmp/trip.html
+          grep -q 'Cik Anuar' /tmp/trip.html
+          grep -q '6.30 pm' /tmp/trip.html
+          curl -fsSL "$base/?v=signature-trip" -o /tmp/home.html
+          grep -q 'MySG Gelang Patah Massage' /tmp/home.html
+          grep -q 'gelang-patah.html' /tmp/home.html
+          curl -fsSL "$base/assets/mysg-gelang-patah-signature-trip.pdf" -o /tmp/trip.pdf
+          head -c 8 /tmp/trip.pdf | grep -q '%PDF-1.4'
+          echo 'Updated public landing page, home link, enquiry fields and downloadable PDF verified'
