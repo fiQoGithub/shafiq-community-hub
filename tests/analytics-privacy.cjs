@@ -1,0 +1,30 @@
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const code = fs.readFileSync('assets/community-analytics.js','utf8');
+const host='https://fiqogithub.github.io';
+const root='/shafiq-community-hub/';
+function load(path=root+'gelang-patah.html',origin=host){
+  const location=new URL(origin+path);
+  const window={}; const events=[];
+  const context={window,location,document:{title:'Explore Malaysia'},URL,URLSearchParams,Promise,Set};
+  window.umami={track(name){events.push(name);}};
+  vm.runInNewContext(code,context);
+  return {filter:window.communityAnalyticsBeforeSend,track:window.communityTrack,events};
+}
+const {filter,track,events}=load();
+const input={website:'test-id',url:host+root+'gelang-patah.html?utm_source=tiktok&utm_medium=social&utm_campaign=gelang-patah&email=synthetic%40example.invalid#secret',referrer:'https://example.invalid/private/synthetic?phone=12345',language:'en',screen:'390x850',name:'gelang_patah_email_draft',data:{name:'SYNTHETIC_PERSON',email:'synthetic@example.invalid'},distinctId:'SYNTHETIC_IDENTIFIER',tag:'SYNTHETIC_TAG'};
+const output=JSON.parse(JSON.stringify(filter('event',input)));
+assert.deepEqual(output,{website:'test-id',hostname:'fiqogithub.github.io',url:root+'gelang-patah.html?utm_source=tiktok&utm_medium=social&utm_campaign=gelang-patah',title:'Explore Malaysia',language:'en',screen:'390x850',referrer:'https://example.invalid',name:'gelang_patah_email_draft'});
+assert.equal(filter('event',{...input,name:'unknown_event'}),false);
+assert.equal(filter('identify',input),false);
+assert.equal(filter('error',input),false);
+assert.equal(filter('event',{...input,url:'https://evil.example.invalid'+root+'gelang-patah.html'}),false);
+assert.equal(load(root+'spotlight-profile-template.html').filter('event',input),false);
+assert.equal(load(root+'gelang-patah.html','https://preview.example.invalid').filter('event',input),false);
+const sanitized=filter('event',{...input,url:root+'gelang-patah.html?utm_source=synthetic@example.invalid&utm_medium=private&utm_campaign=personal&token=synthetic'});
+assert.equal(sanitized.url,root+'gelang-patah.html');
+assert.equal(filter('event',{...input,url:root+'index.html'}).url,root);
+track('gelang_patah_copy_enquiry');track('unknown_event');
+assert.deepEqual(events,['gelang_patah_copy_enquiry']);
+console.log('PASS: approved routes, campaigns, events and synthetic sensitive-field removal; rejected other hosts, routes and event types. No network requests.');
