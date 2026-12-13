@@ -1,0 +1,32 @@
+name: Spotlight article verification
+on:
+  push:
+    branches: [development/spotlight-aquaculture-001]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify approved article and existing structure
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('index.html').read_text()
+          section=s.split('<section class="section" id="spotlight">',1)[1]
+          assert section.count('id="spotlight-001"') == 1
+          assert '#Aquaculture' in section
+          assert 'Meet Mr Steven — Exploring the Business of Aquaculture' in section
+          assert section.index('id="spotlight-001"') < section.index('id="community-archive"')
+          assert '#PHVHub' in section and '#FightEczema' in section
+          assert 'stevensoo' not in s and '016-301' not in s
+          img=Path('assets/spotlight-001-steven.jpg').read_bytes()
+          assert len(img)>10000
+          assert 'src="assets/spotlight-001-steven.jpg"' in section
+          print('PASS: approved Spotlight article, local photograph, category and existing archive.')
+          PY
