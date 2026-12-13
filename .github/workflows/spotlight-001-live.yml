@@ -1,0 +1,36 @@
+name: Verify live Aquaculture Spotlight
+on:
+  push:
+    branches: [development/spotlight-aquaculture-001]
+    paths: ['.github/workflows/spotlight-001-live.yml']
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Check public story and photograph
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen, Request
+          from time import sleep
+          from hashlib import sha1
+          base='https://fiqogithub.github.io/shafiq-community-hub/'
+          for i in range(25):
+              try:
+                  with urlopen(Request(base+'?spotlight-verify='+str(i)),timeout=10) as r:
+                      s=r.read().decode()
+                  assert 'id="spotlight-001"' in s and '#Aquaculture' in s
+                  assert 'Meet Mr Steven — Exploring the Business of Aquaculture' in s
+                  assert 'id="community-archive"' in s and '#PHVHub' in s and '#FightEczema' in s
+                  assert 'stevensoo' not in s and '016-301' not in s
+                  with urlopen(base+'assets/spotlight-001-steven.jpg',timeout=10) as r:
+                      photo=r.read()
+                  assert sha1(b'blob '+str(len(photo)).encode()+b'\0'+photo).hexdigest()=='ec3bbe10ab7e70c40c169e9ab3d878cf90d66c53'
+                  print('PASS: public story, category, existing archive and exact approved photo.')
+                  break
+              except Exception as e:
+                  if i==24: raise
+                  sleep(5)
+          PY
