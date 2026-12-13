@@ -1,0 +1,28 @@
+name: FightEczema content verification
+on:
+  push:
+    branches: [development/spotlight-eczema-story]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify simplified story and existing features
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('index.html').read_text()
+          for text in ['A mother\'s eczema journey','TikTok LIVE','id="hirer-relief-log"','Meet Steven —','id="connect-form"','id="discussion-demo"','id="stories"','id="learn"']:
+              assert text in s,text
+          for text in ['Fictional question','id="discussion-form"',"getElementById('discussion-form')","querySelectorAll('[data-answer]')",'Dewi','Davy']:
+              assert text not in s,text
+          js=re.findall(r'<script>(.*?)</script>',s,re.S)
+          Path('/tmp/hub-check.js').write_text('\n'.join(js))
+          print('PASS: simplified story, privacy and preserved navigation.')
+          PY
+          node --check /tmp/hub-check.js
