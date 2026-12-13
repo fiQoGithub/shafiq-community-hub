@@ -1,0 +1,34 @@
+name: Spotlight collection checks
+on:
+  push:
+    branches: [development/spotlight-collection]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check story links and retained content
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('index.html').read_text()
+          p=Path('property-matters.html').read_text()
+          for x in ['#Aquaculture','#FightEczema','#PHVHub','#MuslimMortgageMatters','Hirer–Relief Log','five years','More from our earlier conversations','Personal experience, not medical advice','id="connect-form"','shamir.com.sg/muslim-mortgage-matters']:
+              assert x in s,x
+          for x in ['spotlight-001','eczema-archive','tools','muslim-mortgage-matters','community-archive','hirer-relief-log','stories','discussion-demo','learn']:
+              assert s.count('id="'+x+'"')==1,x
+          for x in ['spotlight-001','eczema-archive','tools','muslim-mortgage-matters']:
+              assert 'href="#'+x+'"' in s,x
+          assert 'index.html#muslim-mortgage-matters' in p
+          assert 'Earlier projects' not in s
+          for x in ['Roger Lim','Dewi','Yasmin','id="discussion-form"']:
+              assert x not in s,x
+          Path('/tmp/spotlight.js').write_text('\n'.join(re.findall(r'<script>(.*?)</script>',s,re.S)))
+          print('PASS: four visible features, preserved sources and links, privacy checks.')
+          PY
+          node --check /tmp/spotlight.js
