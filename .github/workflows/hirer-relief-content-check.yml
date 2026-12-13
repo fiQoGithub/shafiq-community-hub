@@ -1,0 +1,25 @@
+name: Hirer–Relief content checks
+on:
+  push:
+    branches: [development/spotlight-driver-log]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('index.html').read_text()
+          assert s.count('id="hirer-relief-log"')==1
+          assert 'Hirer–Relief Log' in s
+          assert 'CashCard' in s
+          assert 'Roger Lim' not in s
+          assert 'Meet Mr Steven' not in s
+          assert 'Meet Steven — Exploring the Business of Aquaculture' in s and '#FightEczema' in s and '#PHVHub' in s and '#Aquaculture' in s
+          print('PASS: workflow description and existing features preserved; no named new contributors.')
+          PY
