@@ -1,0 +1,26 @@
+name: FightEczema video readiness
+on:
+  push:
+    branches: [development/fighteczema-video-ready]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path('index.html').read_text()
+          for x in ['href="#eczema-archive"','id="eczema-archive"','More from our earlier conversations','original messages pending review','probiotics and yogurt','antihistamines','Personal experience, not medical advice','eczema-childhood-illnesses','Meet Steven —','id="hirer-relief-log"','id="connect-form"']:
+              assert x in s,x
+          assert 'Dewi' not in s and 'id="discussion-form"' not in s
+          assert "'eczema-archive'" in s and 'archive.open=true' in s
+          Path('/tmp/hub-check.js').write_text('\n'.join(re.findall(r'<script>(.*?)</script>',s,re.S)))
+          print('PASS: share link, source distinctions, privacy, existing sections and safety context.')
+          PY
+          node --check /tmp/hub-check.js
