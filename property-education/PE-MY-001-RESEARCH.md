@@ -8,3 +8,6 @@ Recent reform context: https://www.bernama.com/en/region/news.php?id=2642825 (2 
 Review findings: JMB composition and formation corrected in adjacent text; MC established on strata register opening, JMB not universal; legal plan rather than depicted facilities determines classification; no project facts confirmed.
 Case study: Premium Height Residence Suites, Johor Bahru, selected by user, not a listing. No sales material republished. Questions remain open.
 Version 1.0: initial lesson and template. Next changes require dated source references and version note.
+
+## Release review — version 1.1, 14 December 2026
+General concepts reviewed against JKPTG and Act 757 provisions. Native HTML diagram replaces uncorrected image; original draft remains in archive. Project-specific facts unresolved.

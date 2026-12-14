@@ -16,3 +16,6 @@ Review references (14 Dec 2026):
 Corrections before final release: distinguish title issuance from transfer; qualify PTD issuing-office statement and HSD number pairing; label conceptual illustration; treat stages as conceptual not a universal timetable. Maintain original draft unchanged and archive corrected approved visual separately.
 Publication gate: explicit user clearance after final source and visual review. No sales/agency forms, contact or referrals. No public deployment now.
 Next: Lesson 003 — How to Read a Malaysian Land Title.
+
+## Release review — version 1.0, 14 December 2026
+User requested continuation until published. General concepts reviewed against JKPTG, Penang PTG and Johor official search guidance. Corrected HTML diagram replaces draft illustration. Original remains in PE-MY-002-review-archive.zip. No official land search conducted, HSD relationship unverified.
