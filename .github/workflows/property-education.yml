@@ -28,19 +28,25 @@ jobs:
                   if 'id' in a: self.ids.append(a['id'])
                   for key in ('href','src'):
                       if key in a: self.links.append(a[key])
-          for page in (index,article):
+          lesson2=root/'property-education/lesson-002-master-vs-strata.html'
+          for page in (index,article,lesson2):
               p=P();p.feed(page.read_text())
               assert len(p.ids)==len(set(p.ids)),page
               for url in p.links:
                   u=urlsplit(url)
                   if not u.scheme and not u.netloc and u.path:
                       assert (page.parent/unquote(u.path)).is_file(),(page,url)
-              if page==article: assert 'form' not in p.tags and 'input' not in p.tags
+              if page in (article,lesson2): assert 'form' not in p.tags and 'input' not in p.tags
           assert 'id="first-story"' in index.read_text()
           assert 'id="property-education"' in index.read_text()
           img=root/'assets/property-education/lesson-001-strata-ownership.webp'
           data=img.read_bytes()
           assert data[:4]==b'RIFF' and data[8:12]==b'WEBP'
           assert sha256(data).hexdigest()=='cc2a42602f26ccfb27682be67cc1b3b6d9438699524e9679f84b741a42bb13d1', 'Use the supplied image unchanged.'
-          print('PASS: local links, original image, article educational scope, existing content preserved.')
+          img2=root/'assets/property-education/lesson-002-master-vs-strata.webp'
+          data2=img2.read_bytes()
+          assert data2[:4]==b'RIFF' and data2[8:12]==b'WEBP'
+          assert sha256(data2).hexdigest()=='86db57648d0a37c7a73013c9bc6c93557e961b448fa158ffab08a0d34f10de3a', 'Use supplied Lesson 002 draft unchanged.'
+          assert 'UNPUBLISHED REVIEW DRAFT' in lesson2.read_text()
+          print('PASS: local links, both draft images and educational scope. This check does not authorize publication.')
           PY
