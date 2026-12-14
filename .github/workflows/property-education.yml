@@ -1,0 +1,45 @@
+name: Property education checks
+on:
+  push:
+    branches: [development/property-education-001]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          node --check assets/property-education-search.js
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          root=Path('.')
+          index=root/'property-matters.html'
+          article=root/'property-education/lesson-001-strata-ownership.html'
+          class P(HTMLParser):
+              def __init__(self): super().__init__(); self.links=[]; self.tags=[]; self.ids=[]
+              def handle_starttag(self, tag, attrs):
+                  a=dict(attrs); self.tags.append(tag)
+                  if 'id' in a: self.ids.append(a['id'])
+                  for key in ('href','src'):
+                      if key in a: self.links.append(a[key])
+          for page in (index,article):
+              p=P();p.feed(page.read_text())
+              assert len(p.ids)==len(set(p.ids)),page
+              for url in p.links:
+                  u=urlsplit(url)
+                  if not u.scheme and not u.netloc and u.path:
+                      assert (page.parent/unquote(u.path)).is_file(),(page,url)
+              if page==article: assert 'form' not in p.tags and 'input' not in p.tags
+          assert 'id="first-story"' in index.read_text()
+          assert 'id="property-education"' in index.read_text()
+          img=root/'assets/property-education/lesson-001-strata-ownership.webp'
+          data=img.read_bytes()
+          assert data[:4]==b'RIFF' and data[8:12]==b'WEBP'
+          assert len(data)==238694, 'Use the supplied image unchanged.'
+          print('PASS: local links, original image, article educational scope, existing content preserved.')
+          PY
