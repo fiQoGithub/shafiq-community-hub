@@ -15,6 +15,7 @@ jobs:
           node --check assets/property-education-search.js
           python3 - <<'PY'
           from pathlib import Path
+          from hashlib import sha256
           from html.parser import HTMLParser
           from urllib.parse import urlsplit, unquote
           root=Path('.')
@@ -40,6 +41,6 @@ jobs:
           img=root/'assets/property-education/lesson-001-strata-ownership.webp'
           data=img.read_bytes()
           assert data[:4]==b'RIFF' and data[8:12]==b'WEBP'
-          assert len(data)==238694, 'Use the supplied image unchanged.'
+          assert sha256(data).hexdigest()=='cc2a42602f26ccfb27682be67cc1b3b6d9438699524e9679f84b741a42bb13d1', 'Use the supplied image unchanged.'
           print('PASS: local links, original image, article educational scope, existing content preserved.')
           PY
