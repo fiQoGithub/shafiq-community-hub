@@ -1,0 +1,25 @@
+name: Flagship presentation checks
+on:
+  push:
+    branches: [development/phv-flagship-story]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('index.html').read_text()
+          assert '#PHVHub · FLAGSHIP PROJECT' in s
+          assert 'MAIN TOOL OF PHV HUB' in s
+          assert 'href="https://fiqogithub.github.io/shafiq-phv-hub/hirer-relief.html"' in s
+          assert s.count('id="hirer-relief-log"')==1
+          for x in ['id="spotlight-001"','id="eczema-archive"','id="muslim-mortgage-matters"']:
+              assert x in s,x
+          print('PASS: flagship positioning, direct links and existing resources retained.')
+          PY
