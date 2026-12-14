@@ -1,0 +1,12 @@
+# Property Education article template (not a public lesson)
+- Lesson ID, title, jurisdiction, topic, level, author, version, review date.
+- Opening question and practical learning objective.
+- Approved visual; check image text and rights before publishing; direct full-size mobile link, alt text and caption.
+- English–Malay glossary and simple explanations with section-level statutory citations.
+- Separate official source facts, third-party claims, author interpretation and unresolved questions.
+- Educational case study only; no listings, prices, agency referrals, enquiries or booking forms.
+- Practical activity: apply terminology to official documents, record questions for qualified professionals.
+- Sources: title, section, edition/date, URL, retrieval date and limits.
+- Legal scope and educational disclaimer; no claim of professional registration or academy.
+- Version history: date, changed content, reason, evidence, editor; retain earlier revisions in Git history.
+- Add article link and bilingual keywords to Property Education index data-lesson attribute; test search, mobile image and accessible links.
