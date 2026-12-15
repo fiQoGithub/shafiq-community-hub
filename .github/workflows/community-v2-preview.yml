@@ -1,0 +1,76 @@
+name: Community V2 preview checks
+on:
+  push:
+    branches:
+      - development/community-v2
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Check mobile and desktop preview
+        run: |
+          mkdir -p preview
+          python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/community-server.log 2>&1 &
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const assert = require('node:assert/strict');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            try {
+              for (const width of [360, 390, 768, 1280]) {
+                const context = await browser.newContext({viewport:{width,height:850},permissions:['clipboard-read','clipboard-write']});
+                const page = await context.newPage();
+                const failures = [];
+                page.on('pageerror', e => failures.push(e.message));
+                for (const path of ['index.html','property-matters.html','gelang-patah.html','professional-portfolio.html']) {
+                  const response = await page.goto('http://127.0.0.1:8080/'+path);
+                  assert.equal(response.status(),200,path);
+                  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1),path+' horizontal overflow at '+width);
+                  if (width===390 || width===1280) await page.screenshot({path:'preview/'+width+'-'+path.replace('.html','.png'),fullPage:true});
+                }
+                await page.goto('http://127.0.0.1:8080/index.html');
+                const headings = await page.locator('.pillar-grid h3').allTextContents();
+                assert.deepEqual(headings,['Property Matters','Explore Malaysia','Spotlight','Meet Shafiq']);
+                await page.locator('[data-answer="1"]').click();
+                assert.match(await page.locator('#feedback').textContent(),/Correct/);
+                await page.goto('http://127.0.0.1:8080/gelang-patah.html#interest');
+                assert.equal(await page.locator('#interest-form').evaluate(f=>f.checkValidity()),false);
+                await page.locator('#interest-name').fill('Preview Test');
+                await page.locator('#interest-day').selectOption('Tuesday');
+                await page.locator('#interest-contact').fill('test@example.invalid');
+                await page.locator('#interest-consent').check();
+                assert.equal(await page.locator('#interest-form').evaluate(f=>f.checkValidity()),true);
+                await page.locator('#copy-interest').click();
+                await page.waitForFunction(()=>document.getElementById('interest-status').textContent.includes('Enquiry copied'));
+                assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/Preview Test/);
+                assert.deepEqual(failures,[]);
+                await context.close();
+                console.log('Passed viewport '+width);
+              }
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
+      - name: Package static preview
+        if: always()
+        run: |
+          mkdir -p preview/site
+          cp index.html property-matters.html gelang-patah.html professional-portfolio.html spotlight-profile-template.html preview/site/
+          cp -R assets preview/site/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: community-v2-preview
+          path: preview/
+          retention-days: 7

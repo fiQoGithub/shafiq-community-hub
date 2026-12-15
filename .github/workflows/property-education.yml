@@ -1,0 +1,47 @@
+name: Property education checks
+on:
+  push:
+    branches: [development/property-education-001]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          node --check assets/property-education-search.js
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          pages=[Path('property-matters.html'),Path('property-education/lesson-001-strata-ownership.html'),Path('property-education/lesson-002-master-vs-strata.html')]
+          class P(HTMLParser):
+              def __init__(self): super().__init__(); self.links=[]; self.tags=[]; self.ids=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs); self.tags.append(tag)
+                  if 'id' in a: self.ids.append(a['id'])
+                  for k in ('href','src'):
+                      if k in a: self.links.append(a[k])
+          for page in pages:
+              s=page.read_text(); p=P(); p.feed(s)
+              assert len(p.ids)==len(set(p.ids)),page
+              for url in p.links:
+                  u=urlsplit(url)
+                  if not u.scheme and not u.netloc and u.path:
+                      assert (page.parent/unquote(u.path)).is_file(),(page,url)
+              if page!=pages[0]:
+                  assert 'form' not in p.tags and 'input' not in p.tags
+                  assert 'lesson-visual' in s and 'UNPUBLISHED REVIEW DRAFT' not in s
+          assert 'id="first-story"' in pages[0].read_text()
+          assert pages[0].read_text().count('data-lesson=')==2
+          assert 'verification outstanding' in pages[2].read_text()
+          print('PASS: linked lessons, native diagrams, educational scope.')
+          PY
+          npm install --no-save --ignore-scripts playwright@1.51.1
+          npx playwright install chromium --with-deps
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          for i in {1..10}; do curl -fsS http://127.0.0.1:8765/property-matters.html >/dev/null && break; sleep 1; done
+          node property-education/browser-check.cjs

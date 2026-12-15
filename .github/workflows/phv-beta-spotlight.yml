@@ -1,0 +1,24 @@
+name: PHV beta Spotlight checks
+on:
+  push:
+    branches: [development/phv-beta-spotlight-link]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path('index.html').read_text()
+          assert 'href="https://fiqogithub.github.io/shafiq-phv-hub/hirer-relief.html"' in s
+          assert 'A public version is not yet available' not in s
+          assert 'Actual driver records and financial settlements remain private' in s
+          assert s.count('id="hirer-relief-log"')==1
+          assert 'id="spotlight-001"' in s and 'id="eczema-archive"' in s and 'id="muslim-mortgage-matters"' in s
+          print('PASS: beta link and existing Spotlight stories preserved.')
+          PY

@@ -1,16 +1,25 @@
-# Shafiq Communities
+# Shafiq's Community
 
-Static, mobile-friendly educational website. No PHV content, branding or links. No analytics, forms, cookies, third-party JavaScript or collection of personal information.
+**CONNECT · LEARN · SHARE · GROW**
 
-## Deploy to GitHub Pages
-1. Create a **public** repository named `shafiq-communities` in the intended GitHub account.
-2. Upload `index.html` (and this README) to the repository root, on the `main` branch.
-3. Open repository **Settings → Pages → Build and deployment → Deploy from a branch**; choose `main` and `/ (root)`; save.
-4. Wait for GitHub Pages to publish and test the displayed URL on mobile before adding it to TikTok.
+Mobile-first community website by Shafiq Hussein. Navigation: Tools, Engage, Connect, Meet Shafiq.
 
-Proposed URL (not verified live): `https://fiqogithub.github.io/shafiq-communities/`.
+## Current status
 
-## Editorial precautions
-- The eczema account is anonymized and paraphrased; it does not reproduce original private messages, audio, photos or identities.
-- The page distinguishes personal experience from medical guidance and discourages unsupervised treatment cessation and blanket dietary exclusions.
-- Before public launch, owner should review medical accuracy, confirm consent/privacy expectations, and decide on future editorial governance.
+This development branch updates the website structure and preserves the anonymized #FightEczema educational resource. It is **not** a public launch of the Hirer–Relief Log or SG–MY Journey Planner.
+
+- Hirer–Relief Log: separate mobile beta under development; no shared secure accounts or photo persistence yet.
+- SG–MY Journey Planner: planning, potentially related to MySG.
+- #FightEczema: educational experience-sharing, not medical advice.
+- #PHVDriversAI, #MuslimMortgageMatters and #MoveToMalaysia: proposed engagement topics.
+- Connect: informational only; no form, CRM, analytics or personal-data collection.
+
+## Repository and deployment
+
+Repository: https://github.com/fiQoGithub/shafiq-community-hub
+
+For GitHub Pages, open **Settings → Pages → Build and deployment**, select **Deploy from a branch**, then choose the intended branch and **/(root)**. The production branch should remain `main` until review and approval. Verify the deployed URL before sharing it publicly.
+
+## Editorial and privacy principles
+
+Preserve contributors' anonymity unless explicit permission is granted. Do not reproduce private messages, recordings, images or identities without authorization. Distinguish personal experiences from clinical evidence and avoid blanket dietary restrictions or treatment claims. Obtain permission for third-party intellectual property and branding. Collect no visitor information until privacy, security and retention arrangements are ready.
