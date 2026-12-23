@@ -21,3 +21,9 @@ Verify the original LinkedIn post URL, TikTok video URL and approved asset befor
 Separate firsthand experience, official records, developer statements, listing prices, estimates and independent analysis. Research the three case studies progressively: Skypark Kepler, Premium Height Residence (official name to verify), R&F Princess Cove.
 ## Analytics
 Existing Umami integration must be inspected and verified before adding tracking. Do not invent a tracking script or expose private keys. Track episode views, outbound clicks and Ask Shafiq interactions only where supported and privacy-reviewed.
+
+## Expanded media distribution (23 December 2026)
+YouTube: long-form educational videos/interviews; channel and EP01 release not yet confirmed.
+Spotify: audio/podcast distribution via podcast host; show, feed and EP01 release not yet confirmed.
+Both use the same episode ID, master research, approved creative identity, verified external links and editorial approval. Publishing a short LinkedIn post does not establish that a corresponding YouTube or Spotify production exists.
+EP01 approved infographic was supplied in the conversation on 23 December 2026; it has not yet been committed as a binary asset to this text-only GitHub workflow.
