@@ -1,0 +1,13 @@
+# Explore Malaysia — Release Checklist
+- [ ] Define user problem, scope and acceptance criteria.
+- [ ] Confirm legal/privacy implications and data classification.
+- [ ] Review architecture, dependencies and secrets.
+- [ ] Implement on reviewable branch with documented change.
+- [ ] Test mobile layout and navigation.
+- [ ] Test keyboard, labels, contrast and assistive status messages.
+- [ ] Test inputs, error cases, links and feedback.
+- [ ] Verify editorial claims, source dates and conflicts.
+- [ ] Review security, spam controls and access privileges.
+- [ ] Deploy; confirm live HTTPS URL and all critical paths.
+- [ ] Record deployment evidence, rollback method and open issues.
+- [ ] Update changelog and risk register.
