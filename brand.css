@@ -1,0 +1,9 @@
+/* Explore Malaysia — approved brand system, 24 December 2026 */
+:root{--em-forest:#143D35;--em-green:#276B58;--em-cream:#FAF8F2;--em-mint:#EAF4EE;--em-ink:#172922;--em-muted:#54655E;--em-line:#D9E5DC}
+body{background:var(--em-cream);color:var(--em-ink)}
+.hero{background:linear-gradient(125deg,var(--em-forest),var(--em-green))}
+header{border-bottom-color:var(--em-line)}
+footer{background:var(--em-forest)}
+.hero--brand{padding:26px 22px 48px}
+.brand-art{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto 26px;border-radius:14px}
+@media(max-width:720px){.hero--brand{padding:16px 16px 36px}.brand-art{margin-bottom:20px;border-radius:9px}.hero--brand .wrap{padding-inline:0}}
