@@ -36,7 +36,7 @@ function card(r){
  const badge=node('span','gp-badge '+(r.status==='Visited by Shafiq'?'gp-visited':r.status==='Community tip'?'gp-tip':'gp-unconfirmed'),r.status);
  top.append(badge);article.append(top,node('h3','gp-food-name',r.name));
  if(r.dish!==r.name)article.append(node('p','gp-food-dish',r.dish));
- const area=node('p','gp-food-area','📍 '+r.area);article.append(area);
+ const area=node('p','gp-food-area','📍 '+r.area);article.append(area);if(r.source)article.append(node('p','gp-source-date',r.source));
  if(r.kind==='lead'){
  article.append(node('p','gp-food-note',r.note));return article;
  }
@@ -53,7 +53,7 @@ function card(r){
 }
 function update(){
  let q=root.value;
- const matches=docs.filter(r=>(category==='All food'||r.category===category)&&matching(r,q))
+ const matches=docs.filter(r=>(category==='All food'||r.category===category||(r.additionalCategories||[]).includes(category))&&matching(r,q))
  .sort((a,b)=>(statusRank[a.status]??3)-(statusRank[b.status]??3)||Number(!!b.mapUrl)-Number(!!a.mapUrl));
  const named=matches.filter(r=>r.kind==='named'),leads=matches.filter(r=>r.kind==='lead');
  el('gp-results').replaceChildren(...named.slice(0,limit).map(card));

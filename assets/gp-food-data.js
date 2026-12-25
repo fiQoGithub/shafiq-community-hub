@@ -14,7 +14,7 @@ window.GP_FOOD_DATA = [
     ],
     "area": "Jalan Bidan Tumirah, Kampung Ulu Pulai, Gelang Patah",
     "status": "Visited by Shafiq",
-    "note": "My usual brunch stop. Shop says it usually closes Mondays; check its Facebook page for current opening hours.",
+    "note": "Shafiq’s regular brunch stop; also recommended by community members. Shop says it usually closes Mondays; check its Facebook page for current opening hours.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Usop%20Nasi%20Kerabu%20Gelang%20Patah&query_place_id=ChIJYxa1DjJ12jER6Zy1M_dKBzY",
     "mapLabel": "Open map listing",
     "extras": [
@@ -25,7 +25,8 @@ window.GP_FOOD_DATA = [
     ],
     "kind": "named",
     "hours": "Usually closed Mondays (shop report; confirm)",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "kopi-mentega",
@@ -36,17 +37,19 @@ window.GP_FOOD_DATA = [
       "coffee",
       "kopi",
       "breakfast",
-      "sarapan"
+      "sarapan",
+      "kopi mentaga"
     ],
     "area": "Near Usop Nasi Kerabu (reported)",
     "status": "Community tip",
-    "note": "Near Usop Nasi Kerabu; repeatedly mentioned.",
+    "note": "Three distinct commenters recommended it, including a suggestion that it is near Usop Nasi Kerabu. Confirm the location.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kopi%20%26%20Mentega%20Near%20Usop%20Nasi%20Kerabu%20%28reported%29%20Gelang%20Patah",
     "mapLabel": "Map search · check pin",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "roti-kaya-legend",
@@ -62,33 +65,46 @@ window.GP_FOOD_DATA = [
     ],
     "area": "3 Jalan Wawasan 1, Kampung Melayu Baru Gelang Patah",
     "status": "Visit attempted",
-    "note": "Home business; a family member says it has operated for over 30 years. Separate follow-up: it was closed when I visited. I’ll confirm a pre-arranged pickup with the family before returning. Not part of the first viewer vote.",
+    "note": "A business-associated commenter reported that the home business has operated for more than 30 years; a separate viewer recommended it. Shafiq’s earlier visit found it closed. Arrange and confirm opening or pickup before travelling.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Roti%20Kaya%20Legend%203%20Jalan%20Wawasan%201%2C%20Kampung%20Melayu%20Baru%20Gelang%20Patah%20Gelang%20Patah",
     "mapLabel": "Map search · check pin",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "kukus-klasik",
     "name": "Kukus Klasik",
-    "dish": "Nasi lemak",
+    "dish": "Nasi kukus, nasi lemak, nasi kerabu, nasi kak wok and ayam goreng berempah",
     "category": "Nasi lemak",
     "keywords": [
       "nasi lemak",
       "coconut rice",
-      "sarapan"
+      "sarapan",
+      "nasi kukus",
+      "nasi kerabu",
+      "nasi kak wok",
+      "ayam goreng berempah",
+      "ayam goreng",
+      "fried chicken",
+      "sambal"
     ],
     "area": "38-01 Jalan Nusaria 11/4, Taman Nusantara",
     "status": "Community tip",
-    "note": "Recommended by more than one commenter.",
+    "note": "A viewer mentioned these dishes and said the sambal was not too spicy for them. Taste and spice tolerance differ; verify today’s menu.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Restoran%20Nasi%20Lemak%20Kukus%20Klasik&query_place_id=ChIJJdfaSxEL2jERXdMMGjawvn4",
     "mapLabel": "Map listing · checked 25 Dec",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)",
+    "additionalCategories": [
+      "Nasi kerabu",
+      "Main meals"
+    ]
   },
   {
     "id": "nasi-lemak-cik-ta",
@@ -261,17 +277,19 @@ window.GP_FOOD_DATA = [
     "category": "Main meals",
     "keywords": [
       "fried rice",
-      "nasi goreng"
+      "nasi goreng",
+      "parking"
     ],
     "area": "Jalan Kacang Panjang, Gelang Patah",
     "status": "Community tip",
-    "note": "Repeated community recommendation on Jalan Kacang Panjang, Gelang Patah. Parking may be limited.",
+    "note": "Three distinct viewers recommended Warung Pak Mus; fried rice was highlighted. A viewer reported that parking can be difficult.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Warung+Pak+Mus+Kitchen+Gelang+Patah",
     "mapLabel": "Map search · check pin",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "riang-ria-corner-tepian-sungai",
@@ -287,13 +305,14 @@ window.GP_FOOD_DATA = [
     ],
     "area": "Jalan Jelutong 6, Gelang Patah",
     "status": "Community tip",
-    "note": "Riverside kampung warung on Jalan Jelutong 6. A TikTok viewer says portions are generous and payment is cash only.",
+    "note": "Viewers mentioned sup gearbox and mee bandung, generous portions and cash-only payment. Confirm the exact stall and payment method before travelling.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Riang+Ria+Corner+Tepian+Sungai+Jalan+Jelutong+6+Gelang+Patah",
     "mapLabel": "Map search · check pin",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "mak-ani-selera-timur",
@@ -308,7 +327,7 @@ window.GP_FOOD_DATA = [
     ],
     "area": "33 Jalan Nusaria 4/3, Taman Nusantara",
     "status": "Community tip",
-    "note": "TikTok viewer recommendation. No. 33, Jalan Nusaria 4/3, Taman Nusantara, Gelang Patah.",
+    "note": "Viewer recommendation in Taman Nusantara. Existing listing: No. 33, Jalan Nusaria 4/3, Taman Nusantara, Gelang Patah.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mak+Ani+Selera+Timur+33+Jalan+Nusaria+4%2F3+Taman+Nusantara",
     "mapLabel": "Map search · check pin",
     "extras": [
@@ -319,7 +338,8 @@ window.GP_FOOD_DATA = [
     ],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "warung-mak-enon",
@@ -332,32 +352,43 @@ window.GP_FOOD_DATA = [
     ],
     "area": "Location to confirm",
     "status": "Community tip",
-    "note": "Signature dish to confirm.",
+    "note": "A community member recommended Warung Mak Enon. Signature dish, exact location and opening times remain unconfirmed.",
     "mapUrl": "",
     "mapLabel": "",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "restoran-arenna",
     "name": "Restoran Arenna",
-    "dish": "Lunch",
+    "dish": "Soto, nasi and lauk (reported)",
     "category": "Main meals",
     "keywords": [
       "lunch",
-      "makan tengahari"
+      "makan tengahari",
+      "soto",
+      "mee soto",
+      "rice",
+      "lauk",
+      "nasi campur",
+      "sup"
     ],
     "area": "Location to confirm",
     "status": "Community tip",
-    "note": "Menu and location to confirm.",
+    "note": "Viewer mentioned soto and nasi with lauk. Confirm menu, exact location and hours.",
     "mapUrl": "",
     "mapLabel": "",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)",
+    "additionalCategories": [
+      "Noodles & soup"
+    ]
   },
   {
     "id": "restoran-fatin",
@@ -408,15 +439,16 @@ window.GP_FOOD_DATA = [
       "nasi kandar",
       "curry rice"
     ],
-    "area": "Near Eco Shop (reported)",
+    "area": "Opposite Eco Shop (viewer report)",
     "status": "Visited by Shafiq",
-    "note": "Reported near Eco Shop; I've previously visited.",
+    "note": "Shafiq has previously visited. A viewer says it is opposite Eco Shop and has plenty of seating. Confirm the exact pin and current availability.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nasi%20Kandar%20Stadium%20Near%20Eco%20Shop%20%28reported%29%20Gelang%20Patah",
     "mapLabel": "Map search · check pin",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "warung-pit",
@@ -431,15 +463,19 @@ window.GP_FOOD_DATA = [
       "mee bandung",
       "noodles"
     ],
-    "area": "Near Petron (reported)",
+    "area": "Near Petron and cemetery (viewer report)",
     "status": "Community tip",
-    "note": "Commenter mentioned the Petron area; confirm location.",
+    "note": "A viewer recommended the listed dishes and said Asam Pedas Jo is next to Warung Pit, near Petron and a cemetery. A Saturday closure was mentioned, but which business this refers to is unclear; confirm both opening schedules.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Warung%20Pit%20Near%20Petron%20%28reported%29%20Gelang%20Patah",
     "mapLabel": "Map search · check pin",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)",
+    "additionalCategories": [
+      "Main meals"
+    ]
   },
   {
     "id": "asam-pedas-jo",
@@ -450,15 +486,16 @@ window.GP_FOOD_DATA = [
       "asam pedas",
       "fish curry"
     ],
-    "area": "Near Warung Pit (reported)",
+    "area": "Next to Warung Pit (viewer report)",
     "status": "Community tip",
-    "note": "Suggested near Warung Pit.",
+    "note": "A viewer said it is next to Warung Pit near Petron and a cemetery. A Saturday closure was mentioned but the business it referred to is unclear; verify separately.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Asam%20Pedas%20Jo%20Near%20Warung%20Pit%20%28reported%29%20Gelang%20Patah",
     "mapLabel": "Map search · check pin",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "moknab-nasi-kerabu",
@@ -491,13 +528,14 @@ window.GP_FOOD_DATA = [
     ],
     "area": "Location to confirm",
     "status": "Visited by Shafiq",
-    "note": "I've previously tried it; individual tastes differ.",
+    "note": "A viewer recommended Talip Chicken Rice; Shafiq has also tried it. Individual tastes differ. Confirm location and current hours.",
     "mapUrl": "",
     "mapLabel": "",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "azo-al-tabarak-restaurant",
@@ -524,23 +562,35 @@ window.GP_FOOD_DATA = [
   {
     "id": "norzita-station",
     "name": "Norzita Station",
-    "dish": "Asam pedas shellout",
+    "dish": "Asam pedas shellout · satay at Desa Paya Mengkuang only (reported)",
     "category": "Seafood",
     "keywords": [
       "asam pedas",
       "shellout",
       "seafood",
-      "makanan laut"
+      "makanan laut",
+      "satay",
+      "sate",
+      "ayam",
+      "daging",
+      "kambing",
+      "paya mengkuang",
+      "taman nusantara",
+      "pasaraya ej"
     ],
-    "area": "Desa Paya Mengkuang or Taman Nusantara (branch unconfirmed)",
+    "area": "Desa Paya Mengkuang and Taman Nusantara (opposite Pasaraya EJ, viewer report)",
     "status": "Community tip",
-    "note": "Desa Paya Mengkuang or Taman Nusantara; confirm branch.",
+    "note": "A Dec 2026 commenter mentioned asam pedas shellout at both branches. They described sets from RM10 and an evening time of 6:15–11 pm; which branch or schedule these apply to is not confirmed. They specifically reported satay ONLY at Desa Paya Mengkuang Fri–Sun (chicken RM1.20, beef RM1.50, goat RM2). Confirm branch, availability, hours and prices before travelling.",
     "mapUrl": "",
     "mapLabel": "",
     "extras": [],
     "kind": "named",
-    "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "hours": "Viewer report: 6:15–11 pm (branch/schedule unconfirmed); satay Fri–Sun at Desa Paya Mengkuang only; confirm",
+    "price": "Viewer report: sets from RM10; Desa Paya Mengkuang satay only: chicken RM1.20, beef RM1.50, goat RM2; confirm",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)",
+    "additionalCategories": [
+      "Dinner & street food"
+    ]
   },
   {
     "id": "nazlin-naslin-corner",
@@ -555,13 +605,14 @@ window.GP_FOOD_DATA = [
     ],
     "area": "Spelling and location to confirm",
     "status": "Community tip",
-    "note": "Spelling and location to confirm.",
+    "note": "A viewer called it Naslin Corner and reported shellout at RM35. Confirm spelling, location, portion size, current price and availability.",
     "mapUrl": "",
     "mapLabel": "",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "RM35 shellout (viewer report, Dec 2026; not current verified)",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "barami-seafood",
@@ -634,15 +685,16 @@ window.GP_FOOD_DATA = [
       "dinner",
       "makan malam"
     ],
-    "area": "Location to confirm",
+    "area": "Near Lazy Monday (viewer report)",
     "status": "Visited by Shafiq",
-    "note": "I've visited before.",
+    "note": "Shafiq has visited before. A viewer described nasi paprik as spicy and said it is near Lazy Monday; spice tolerance varies. Confirm location.",
     "mapUrl": "",
     "mapLabel": "",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "burger-senget-gp",
@@ -666,23 +718,42 @@ window.GP_FOOD_DATA = [
   {
     "id": "arl-corner",
     "name": "ARL Corner",
-    "dish": "Sambal pecak bakar, crispy chicken feet, crispy tofu",
+    "dish": "Nasi sambal pecak, siakap, kembung, ayam, crispy chicken feet, crispy tofu, Indomie and kacang pool",
     "category": "Dinner & street food",
     "keywords": [
       "sambal pecak bakar",
       "crispy chicken feet",
       "crispy tofu",
-      "bakar"
+      "bakar",
+      "nasi daging sambal pecak",
+      "nasi siakap",
+      "siakap",
+      "ayam",
+      "kembung",
+      "tahu bandung",
+      "tahu sumedang",
+      "tahu crispy",
+      "boneless chicken feet",
+      "indomie sosis",
+      "kacang pool",
+      "kacang pool daging",
+      "seafood",
+      "tofu"
     ],
     "area": "Medan Selera Desa Rahmat (reported)",
     "status": "Community tip",
-    "note": "Reported at Medan Selera Desa Rahmat; verify location.",
+    "note": "A shared menu screenshot captured 25 Dec 2026 showed: nasi daging sambal pecak RM14, nasi siakap RM19, ayam RM12, kembung RM12, tahu bandung crispy RM10 (comment calls it tahu Sumedang), boneless crispy chicken feet RM10, Indomie sosis RM6 and kacang pool daging RM9. These are menu prices shown in the screenshot, not guaranteed current prices; verify menu and exact location at Medan Selera Desa Rahmat.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=ARL%20Corner%20Medan%20Selera%20Desa%20Rahmat%20%28reported%29%20Gelang%20Patah",
     "mapLabel": "Map search · check pin",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Shared menu screenshot (captured 25 Dec 2026): RM6–19 for listed dishes; details below; confirm",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)",
+    "additionalCategories": [
+      "Seafood",
+      "Main meals"
+    ]
   },
   {
     "id": "68-avenue",
@@ -708,7 +779,7 @@ window.GP_FOOD_DATA = [
   {
     "id": "kampung-nelayan-pendas",
     "name": "Kampung Nelayan Pendas",
-    "dish": "Fresh fish and seafood",
+    "dish": "Fresh fish, crab and seafood (reported)",
     "category": "Markets & producers",
     "keywords": [
       "fish",
@@ -717,38 +788,168 @@ window.GP_FOOD_DATA = [
       "ikan",
       "makanan laut",
       "pasar",
-      "kelong"
+      "kelong",
+      "crab",
+      "ketam",
+      "fresh seafood"
     ],
     "area": "Kampung Nelayan Pendas / Pendas Laut",
     "status": "Community tip",
-    "note": "Morning visit suggested; check landing times. Another viewer recommends the wider Pendas Laut area as a favourite; specific eateries or stalls still to be identified.",
+    "note": "Viewers recommended Pendas for fresh fish and crab; one suggested 9 am–12 pm and mentioned cleaning or asking a restaurant to cook the seafood. These are viewer reports only; confirm landing times, cleaning service and restaurant arrangements.",
     "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kampung%20Nelayan%20Pendas%20Kampung%20Nelayan%20Pendas%20/%20Pendas%20Laut%20Gelang%20Patah",
     "mapLabel": "Map search · check pin",
     "extras": [],
     "kind": "named",
-    "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "hours": "9 am–12 pm suggested by viewer; landing time and schedule unconfirmed",
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)",
+    "additionalCategories": [
+      "Seafood"
+    ]
   },
   {
     "id": "ariff-food-industries",
-    "name": "Ariff Food Industries",
+    "name": "Ariff Food Industries / Cikgu Siti Frozen",
     "dish": "Frozen traditional kuih",
     "category": "Desserts & kuih",
     "keywords": [
       "kuih",
       "frozen kuih",
       "dessert",
-      "sweets"
+      "sweets",
+      "cikgu siti frozen",
+      "frozen food",
+      "kuih frozen"
     ],
     "area": "Arrange a visit; location to confirm",
     "status": "Community tip",
-    "note": "Contact the business to arrange a visit.",
+    "note": "A public comment from the business account on 15 Dec reported Mon–Sat 10 am–7:30 pm, closed Sun. Confirm current hours, exact business location and availability before visiting.",
+    "mapUrl": "",
+    "mapLabel": "",
+    "extras": [],
+    "kind": "named",
+    "hours": "Mon–Sat 10 am–7:30 pm; Sun closed (business comment, 15 Dec 2026; confirm)",
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
+  },
+  {
+    "id": "ais-krim-boncet",
+    "name": "Ais Krim Boncet (tentative name)",
+    "dish": "Locally made ice cream; event stalls reported",
+    "category": "Desserts & kuih",
+    "keywords": [
+      "dessert",
+      "sweets",
+      "ais krim",
+      "ice cream",
+      "aiskrim boncet",
+      "event",
+      "events",
+      "stall"
+    ],
+    "area": "Event stalls; exact business name and pin to confirm",
+    "status": "Community tip",
+    "note": "A vendor-account logo shown in the Dec 2026 comments appears to identify the earlier homemade ice-cream lead as Ais Krim Boncet. Locally made ice cream and event stalls were mentioned; exact brand, dates, location and availability are still unconfirmed.",
+    "mapUrl": "",
+    "mapLabel": "",
+    "extras": [],
+    "kind": "named",
+    "hours": "Confirm events and availability",
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
+  },
+  {
+    "id": "restoran-nasi-kukus-ayam-dara",
+    "name": "Restoran Nasi Kukus Ayam Dara Gelang Patah",
+    "dish": "Nasi kukus ayam; sambal recommended",
+    "category": "Main meals",
+    "keywords": [
+      "food",
+      "makan",
+      "nasi kukus",
+      "ayam kukus",
+      "ayam dara",
+      "sambal",
+      "chicken"
+    ],
+    "area": "Gelang Patah (sign shown in shared photo; exact pin to confirm)",
+    "status": "Community tip",
+    "note": "A shared photo showed the restaurant sign and a viewer recommended the sambal. This identifies the earlier anonymous sambal lead; confirm menu, exact location and opening hours.",
     "mapUrl": "",
     "mapLabel": "",
     "extras": [],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
+  },
+  {
+    "id": "restaurant-terapung-pendas",
+    "name": "Restaurant Terapung Pendas",
+    "dish": "Floating restaurant · seafood area",
+    "category": "Seafood",
+    "keywords": [
+      "floating restaurant",
+      "restoran terapung",
+      "seafood",
+      "makanan laut",
+      "pendas"
+    ],
+    "area": "Pendas (viewer recommendation; exact pin to confirm)",
+    "status": "Community tip",
+    "note": "A viewer recommended Restaurant Terapung Pendas. Confirm the exact business identity, menu, pin and operating hours.",
+    "mapUrl": "",
+    "mapLabel": "",
+    "extras": [],
+    "kind": "named",
+    "hours": "Confirm before visiting",
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
+  },
+  {
+    "id": "lobstam",
+    "name": "Lobstam (name as supplied)",
+    "dish": "Asam pedas (reported)",
+    "category": "Seafood",
+    "keywords": [
+      "lobstam",
+      "asam pedas",
+      "fish curry",
+      "seafood"
+    ],
+    "area": "Location to confirm",
+    "status": "Community tip",
+    "note": "A viewer mentioned Lobstam for asam pedas. Spelling, exact location and availability are not confirmed.",
+    "mapUrl": "",
+    "mapLabel": "",
+    "extras": [],
+    "kind": "named",
+    "hours": "Confirm before visiting",
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
+  },
+  {
+    "id": "rossco-cafe-iskandar",
+    "name": "Rossco Cafe Iskandar",
+    "dish": "Cafe (reported)",
+    "category": "Breakfast & kopi",
+    "keywords": [
+      "rossco",
+      "cafe",
+      "kafe",
+      "coffee",
+      "kopi"
+    ],
+    "area": "Iskandar area; outside GP core unless confirmed",
+    "status": "Community tip",
+    "note": "A viewer mentioned Rossco Cafe Iskandar. Exact area, business listing and menu need checking; do not assume it is in Gelang Patah.",
+    "mapUrl": "",
+    "mapLabel": "",
+    "extras": [],
+    "kind": "named",
+    "hours": "Confirm before visiting",
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "lead-mee-bandung-banjir",
@@ -852,27 +1053,6 @@ window.GP_FOOD_DATA = [
     "price": "Not confirmed"
   },
   {
-    "id": "lead-local-homemade-ice-cream",
-    "name": "Local homemade ice cream",
-    "dish": "Local homemade ice cream",
-    "category": "Desserts & kuih",
-    "keywords": [
-      "dessert",
-      "sweets",
-      "ais krim",
-      "ice cream"
-    ],
-    "area": "Exact business or location to confirm",
-    "status": "Still identifying",
-    "note": "Business name and public location needed.",
-    "mapUrl": "",
-    "mapLabel": "",
-    "extras": [],
-    "kind": "lead",
-    "hours": "Unknown",
-    "price": "Not confirmed"
-  },
-  {
     "id": "lead-premium-pineapple-tarts",
     "name": "Premium pineapple tarts",
     "dish": "Premium pineapple tarts",
@@ -905,13 +1085,14 @@ window.GP_FOOD_DATA = [
     ],
     "area": "Exact business or location to confirm",
     "status": "Still identifying",
-    "note": "Arrange an introduction; business details needed.",
+    "note": "A commenter offered homemade nasi lemak and was associated with SNJ Carwash. No public food-business name, pin or operating arrangement confirmed; keep as discovery lead only.",
     "mapUrl": "",
     "mapLabel": "",
     "extras": [],
     "kind": "lead",
     "hours": "Unknown",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
     "id": "lead-weekly-pasar-malam",
@@ -960,33 +1141,108 @@ window.GP_FOOD_DATA = [
       "food",
       "makan"
     ],
-    "area": "Exact business or location to confirm",
+    "area": "Lorong Tengah, Kampung Melayu; outside the core Gelang Patah route (viewer report)",
     "status": "Still identifying",
-    "note": "Lorong Tengah, Kampung Melayu; outside the core Gelang Patah route.",
+    "note": "A viewer reported Mon–Fri 6–10 pm at Lorong Tengah, Kampung Melayu. It is outside the core route; confirm the location, schedule and menu before travelling.",
     "mapUrl": "",
     "mapLabel": "",
     "extras": [],
     "kind": "lead",
-    "hours": "Unknown",
-    "price": "Not confirmed"
+    "hours": "Mon–Fri 6–10 pm (viewer report, Dec 2026; confirm)",
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   },
   {
-    "id": "lead-unidentified-sambal-recommendation",
-    "name": "Unidentified sambal recommendation",
-    "dish": "Unidentified sambal recommendation",
+    "id": "lead-nasi-kukus-behind-proton",
+    "name": "Nasi kukus behind Proton service centre",
+    "dish": "Nasi kukus",
     "category": "Main meals",
     "keywords": [
-      "food",
-      "makan"
+      "nasi kukus",
+      "proton",
+      "rice"
     ],
-    "area": "Exact business or location to confirm",
+    "area": "Behind Proton service centre (viewer report; exact pin to confirm)",
     "status": "Still identifying",
-    "note": "Need the stall name or location.",
+    "note": "A viewer mentioned nasi kukus behind the Proton service centre but was unsure whether the stall is still operating.",
     "mapUrl": "",
     "mapLabel": "",
     "extras": [],
     "kind": "lead",
     "hours": "Unknown",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
+  },
+  {
+    "id": "lead-spicy-wet-beef-kway-teow",
+    "name": "Spicy wet beef kway teow near Usop",
+    "dish": "Kway teow daging basah",
+    "category": "Noodles & soup",
+    "keywords": [
+      "kway teow",
+      "kuetiau",
+      "char kway teow",
+      "beef",
+      "daging",
+      "spicy",
+      "pedas"
+    ],
+    "area": "End of road near Usop (creator tip; exact pin to confirm)",
+    "status": "Still identifying",
+    "note": "Creator tip only: spicy wet beef kway teow at the end of the road near Usop. Exact stall identity, location and availability remain unconfirmed.",
+    "mapUrl": "",
+    "mapLabel": "",
+    "extras": [],
+    "kind": "lead",
+    "hours": "Unknown",
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
+  },
+  {
+    "id": "lead-asam-pedas-jenahak-lauk-kampung",
+    "name": "Asam pedas jenahak and lauk kampung",
+    "dish": "Asam pedas jenahak, lauk kampung",
+    "category": "Main meals",
+    "keywords": [
+      "asam pedas",
+      "jenahak",
+      "lauk kampung",
+      "fish",
+      "ikan"
+    ],
+    "area": "Exact stall and location to confirm",
+    "status": "Still identifying",
+    "note": "Viewer mentioned these dishes; the stall name and location remain unknown.",
+    "mapUrl": "",
+    "mapLabel": "",
+    "extras": [],
+    "kind": "lead",
+    "hours": "Unknown",
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
+  },
+  {
+    "id": "lead-gearbox-kg-pulai",
+    "name": "Nasi goreng gearbox and mee bandung gearbox, Kg Pulai",
+    "dish": "Nasi goreng gearbox and mee bandung gearbox",
+    "category": "Noodles & soup",
+    "keywords": [
+      "fried rice",
+      "nasi goreng",
+      "gearbox",
+      "mee bandung",
+      "kampung pulai",
+      "kg pulai"
+    ],
+    "area": "Kg Pulai (viewer report; exact stall to confirm)",
+    "status": "Still identifying",
+    "note": "Viewer said cash only. This may be the same as Riang Ria Corner, but identity has not been confirmed; do not count as a distinct named business.",
+    "mapUrl": "",
+    "mapLabel": "",
+    "extras": [],
+    "kind": "lead",
+    "hours": "Unknown",
+    "price": "Not confirmed",
+    "source": "Community comments · Dec 2026 (captured 25 Dec)"
   }
 ];

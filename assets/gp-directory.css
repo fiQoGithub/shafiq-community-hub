@@ -103,3 +103,6 @@ body:has(.gp-discovery) main#main-content{padding:0}
 .gp-business-owner{padding-top:14px;margin-top:7px;border-top:1px solid var(--gp-line);font-size:14px;color:var(--gp-muted)}
 .gp-archive-link{padding:15px 22px}
 #more-from-shafiq .section{padding:21px 16px}
+
+/* Selected community excerpts: text, not simulated screenshots. */
+.gp-community-body{padding:0 15px 16px;color:var(--gp-muted);font-size:13px;line-height:1.5}.gp-community-body h3{color:var(--gp-forest);margin:6px 0 8px;font-size:17px}.gp-community-body p{margin:8px 0}.gp-community-metrics{padding:10px 12px;background:#eaf4ee;border-radius:9px;color:var(--gp-forest)}.gp-quote-grid{display:grid;grid-template-columns:1fr;gap:7px;margin:12px 0}.gp-quote-grid blockquote{margin:0;background:#faf8f2;border-left:3px solid var(--gp-gold);border-radius:5px;padding:9px 11px;color:var(--gp-ink);overflow-wrap:anywhere}.gp-source-date{font-size:11px!important;color:var(--gp-muted);margin:5px 0 9px!important}@media(min-width:650px){.gp-quote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
