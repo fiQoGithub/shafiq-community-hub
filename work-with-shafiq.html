@@ -10,7 +10,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#172922;font:1rem/1.55 system-ui,-apple-system,Segoe UI,sans-serif}a{color:#185d49;overflow-wrap:anywhere}.inside{max-width:1100px;margin:auto;padding-inline:clamp(18px,5vw,44px)}.vendor-hero{padding-block:clamp(35px,8vw,75px);background:#143d35;color:#fff}.eyebrow{margin:0;color:#d9b06c;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1{font-family:Georgia,serif;font-size:clamp(2.45rem,8vw,4.5rem);line-height:1.06;letter-spacing:-.035em;margin:.25em 0 .12em}h2{line-height:1.2;margin:.25em 0 .6em;font-size:clamp(1.3rem,5vw,1.7rem)}p{margin:.5em 0}.subtitle{font-size:1.18rem;color:#e2eee6}.vendor-hero .intro{max-width:650px;margin-top:1.12rem}.intro p+p{margin-top:.7rem}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:1.15rem;padding:.65rem 1.2rem;border-radius:9px;background:#d9b06c;color:#143d35;font-weight:800;text-decoration:none}.vendor-hero a:focus-visible{outline:3px solid white;outline-offset:4px}main a:focus-visible,footer a:focus-visible{outline:3px solid #185d49;outline-offset:4px}.action-note{color:#e2eee6;font-size:.9rem}.vendor-body{padding-block:clamp(28px,6vw,55px);display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}.panel{border:1px solid #d9e5dc;border-radius:16px;padding:clamp(18px,4vw,33px);background:#fff;min-width:0}.ask{padding-left:1.3em;margin:.4em 0}.ask li{padding:.32rem 0}.ask span{display:block;color:#54655e}.panel p{color:#54655e}.panel .privacy-link{display:inline-block;padding:.28rem 0}.mail-fallback{font-size:.95rem;margin-top:1rem}
 @media(max-width:720px){.vendor-body{grid-template-columns:1fr}}@media(max-width:480px){.cta{width:100%;text-align:center}}
-</style>
+.inquiry-wrap{padding-block:24px 0}.inquiry-panel{max-width:740px;margin:0 auto}.inquiry-panel form{display:grid;gap:10px;margin-top:20px}.inquiry-panel label{font-weight:700;margin-top:8px}.inquiry-panel input:not([type=checkbox]),.inquiry-panel select,.inquiry-panel textarea{font:inherit;width:100%;border:1px solid #adc2b7;border-radius:9px;padding:12px;background:white;color:#172922;min-width:0}.inquiry-panel textarea{resize:vertical}.inquiry-panel .consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;font-weight:400}.consent input{width:19px;height:19px;flex:none}.inquiry-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.inquiry-actions button{font:inherit;font-weight:750;padding:12px;border:1px solid #143d35;border-radius:9px;background:#143d35;color:white;cursor:pointer;min-height:48px}.inquiry-actions .secondary{background:white;color:#143d35}.inquiry-panel [hidden]{display:none!important}</style>
 <link rel="stylesheet" href="assets/site-nav.css?v=hub-ux-v3">
 </head>
 <body><a class="skip-link" href="#main-content">Skip to content</a>
@@ -21,9 +21,24 @@
 <h1 id="vendor-title">Work with Shafiq</h1><p class="subtitle" lang="ms">Bekerjasama dengan Shafiq</p>
 <div class="intro"><p>Run a business in Malaysia that Singapore visitors should know about? Tell me what you do. I’m open to featuring or collaborating with local businesses through Explore Malaysia.</p>
 <p lang="ms">Ada perniagaan di Malaysia yang menarik untuk pengunjung dari Singapura? Ceritakan tentang perniagaan anda. Saya terbuka untuk memperkenalkan perniagaan tempatan atau berbincang tentang kerjasama melalui Explore Malaysia.</p></div>
-<a class="cta" href="mailto:mohamed.shafiq@gmail.com?subject=Work%20with%20Shafiq%20%7C%20Kerjasama%20Explore%20Malaysia&amp;body=Hi%20Shafiq%20%2F%20Hai%20Shafiq%2C%0A%0AYour%20name%20%2F%20Nama%20anda%3A%0ABusiness%20name%20%2F%20Nama%20perniagaan%3A%0AWhat%20you%20offer%20%2F%20Produk%20atau%20perkhidmatan%3A%0AWhere%20you%20operate%20(town%20and%20state)%20%2F%20Lokasi%20operasi%20(bandar%20dan%20negeri)%3A%0APublic%20social%20media%20or%20Google%20Maps%20link%20(optional)%20%2F%20Pautan%20media%20sosial%20awam%20atau%20Google%20Maps%20(jika%20ada)%3A%0AWhat%20you%E2%80%99d%20like%20to%20explore%20together%20(optional)%20%2F%20Cadangan%20kerjasama%20(jika%20ada)%3A%0A%0AThank%20you%20%2F%20Terima%20kasih.">Email Shafiq / E-mel Shafiq</a>
-<p class="action-note">Opens a draft for you to review and send. <span lang="ms">Draf e-mel akan dibuka untuk anda semak dan hantar.</span></p>
+<a class="cta" href="#enquiry">Introduce your business / Perkenalkan perniagaan anda ↓</a>
+<p class="action-note">Fill in a short enquiry and send it to Shafiq privately. <span lang="ms">Isi maklumat dan hantar kepada Shafiq secara peribadi.</span></p>
 </div></section>
+<section id="enquiry" class="inside inquiry-wrap" aria-labelledby="enquiry-title">
+<div class="panel inquiry-panel"><p class="eyebrow" style="color:#276b58">Misi Makan · Work with Shafiq</p><h2 id="enquiry-title">Introduce your business</h2><p>Own a local business? Tell Shafiq what you offer. Choose the collaboration that interests you. You can write in English or Malay.</p>
+<form id="business-enquiry">
+<label for="owner">Your name / Nama anda</label><input id="owner" required maxlength="100" autocomplete="name" placeholder="Your name">
+<label for="business">Business name / Nama perniagaan</label><input id="business" required maxlength="120" autocomplete="organization">
+<label for="offer">What do you offer? / Produk atau perkhidmatan</label><input id="offer" required maxlength="180" placeholder="Nasi kerabu, seafood, car wash, etc.">
+<label for="area">Business location / Lokasi</label><input id="area" required maxlength="180" placeholder="Town, neighbourhood or address">
+<label for="contact">Preferred contact / Cara dihubungi</label><input id="contact" required maxlength="160" placeholder="WhatsApp number or email">
+<label for="public-link">Public shop, TikTok or Maps link (optional)</label><input id="public-link" maxlength="400" placeholder="https://…" inputmode="url">
+<label for="interest">What are you interested in? / Minat kerjasama</label><select id="interest" required><option value="">Select one / Pilih satu</option><option>Food or business directory listing</option><option>Misi Makan visit and content feature</option><option>Business collaboration</option><option>Update an existing listing</option><option>Other enquiry</option></select>
+<label for="notes">Anything else? / Maklumat tambahan (optional)</label><textarea id="notes" rows="3" maxlength="1200" placeholder="Your story, opening hours, products or ideas"></textarea>
+<label class="consent"><input id="permission" type="checkbox" required><span>I agree to be contacted about this enquiry. My private contact details will not be published without permission.</span></label>
+<div class="inquiry-actions"><button type="submit">Open email enquiry ↗</button><button type="button" id="copy-enquiry" class="secondary">Copy details</button></div>
+<p id="inquiry-status" role="status" aria-live="polite">Nothing is sent until you review and send the email. Shafiq will receive your introduction privately.</p><textarea id="inquiry-output" rows="6" readonly hidden aria-label="Prepared enquiry"></textarea>
+</form><p class="mail-fallback">No email app? Copy your details and send them to <a href="mailto:mohamed.shafiq@gmail.com">mohamed.shafiq@gmail.com</a>. Please do not share identity, payment or confidential information.</p></div></section>
 <div class="inside vendor-body">
 <section class="panel" aria-labelledby="intro-title"><h2 id="intro-title">Introduce your business / <span lang="ms">Perkenalkan perniagaan anda</span></h2>
 <ul class="ask"><li>Your name and business name<span lang="ms">Nama anda dan nama perniagaan</span></li><li>What you sell or the services you offer<span lang="ms">Produk atau perkhidmatan yang anda tawarkan</span></li><li>Your town and state, or areas you serve<span lang="ms">Bandar dan negeri, atau kawasan perkhidmatan anda</span></li><li>Public social media or Google Maps link (optional)<span lang="ms">Pautan media sosial awam atau Google Maps (jika ada)</span></li></ul>
@@ -39,5 +54,19 @@
 </div>
 </main>
 <footer class="hub-footer"><div class="footerinner"><div><strong>SHAFIQ COMMUNITY HUB</strong><div>Connect · Learn · Share · Grow</div></div><nav class="subnav" aria-label="Footer navigation"><a href="index.html#home">Home</a><a href="work-with-shafiq.html">Work with Shafiq</a><a href="index.html#connect">Contact</a><a href="index.html#privacy">Privacy</a></nav><div><small>© 2026 Shafiq Community Hub</small></div></div></footer>
-</body>
+<script>
+(function(){
+const f=document.getElementById('business-enquiry'), output=document.getElementById('inquiry-output'), status=document.getElementById('inquiry-status');
+const val=id=>document.getElementById(id).value.trim();
+function prepare(){
+ if(!f.reportValidity()) return null;
+ const subject='[Explore Malaysia] Business enquiry · '+val('business');
+ const body=['Hi Shafiq,','I would like to introduce my business.','','Name: '+val('owner'),'Business: '+val('business'),'Products/services: '+val('offer'),'Location: '+val('area'),'Preferred contact: '+val('contact'),'Public business link: '+(val('public-link')||'Not provided'),'Interest: '+val('interest'),'Additional details: '+(val('notes')||'Not provided'),'Permission to contact: Yes, for this enquiry','Source: Work with Shafiq / Misi Makan','','Thank you.'].join('\n');
+ output.hidden=false;output.value=body;
+ return {subject,body};
+}
+f.addEventListener('submit',e=>{e.preventDefault(); const p=prepare();if(!p)return;status.textContent='Your enquiry is prepared. Review and send it using your email app. Nothing has been submitted yet.';window.location.href='mailto:mohamed.shafiq@gmail.com?subject='+encodeURIComponent(p.subject)+'&body='+encodeURIComponent(p.body);});
+document.getElementById('copy-enquiry').addEventListener('click',async()=>{const p=prepare();if(!p)return;try{await navigator.clipboard.writeText('Subject: '+p.subject+'\n\n'+p.body);status.textContent='Copied. Paste and send your enquiry privately.'}catch(e){output.focus();output.select();status.textContent='Select and copy the enquiry shown below.'}});
+})();
+</script></body>
 </html>
