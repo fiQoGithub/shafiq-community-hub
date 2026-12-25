@@ -1,0 +1,90 @@
+/* Mobile-first search-first Gelang Patah home. */
+:root{--gp-forest:#143d35;--gp-emerald:#276b58;--gp-cream:#faf8f2;--gp-gold:#d9b06c;--gp-line:#d9e5dc;--gp-ink:#172922;--gp-muted:#54655e}
+html{scroll-padding-top:75px}
+[hidden]{display:none!important}
+body .gp-header .site-nav{display:flex;flex-wrap:nowrap;padding:10px 16px;min-height:58px;gap:10px}
+body .gp-header .site-brand{font-size:14px;white-space:nowrap}
+.gp-menu{position:relative;margin:0!important;padding:0!important;background:transparent!important;border:0!important;color:white}
+.gp-menu>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 12px;color:white;font-weight:800;border:1px solid #719583;border-radius:11px;cursor:pointer}
+.gp-menu>summary::-webkit-details-marker{display:none}
+.gp-menu-links{position:absolute;right:0;top:calc(100% + 8px);width:min(275px,80vw);border:1px solid var(--gp-line);border-radius:13px;background:white;color:var(--gp-ink);box-shadow:0 8px 24px #143d352a;z-index:9;overflow:hidden;padding:7px}
+.gp-menu-links a{display:block;padding:11px 13px;text-decoration:none;color:var(--gp-ink)!important;border-radius:7px;min-height:44px;font-weight:650}
+.gp-menu-links a:hover,.gp-menu-links a:focus{background:#eaf4ee}
+.gp-shell{max-width:1050px;margin:0 auto;padding:0 18px}
+.gp-discovery{background:radial-gradient(ellipse at 100% 0,#2c735d 0,#143d35 73%);color:white;padding:28px 0 25px}
+.gp-discovery h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(36px,6vw,72px);line-height:1.02;letter-spacing:-.045em;margin:9px 0 12px;color:white;max-width:800px}
+.gp-overline{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:850;margin:0 0 5px;color:#896322}
+.gp-discovery .gp-overline{color:var(--gp-gold)}
+.gp-discovery .gp-lead{font-size:16px;line-height:1.4;color:#e4efe8;margin:0 0 18px;max-width:680px}
+.gp-search-panel{background:white;color:var(--gp-ink);padding:15px;border-radius:15px;box-shadow:0 9px 25px #0d30294d}
+.gp-label{display:block;font-size:13px;font-weight:750;line-height:1.4;margin-bottom:7px}
+.gp-search-row{display:flex;align-items:stretch;gap:7px}
+.gp-search-row input{flex:1;min-width:0;width:100%;font:inherit;font-size:16px;min-height:48px;padding:10px;border:1px solid #9ab3a6;border-radius:9px;background:#fff;color:var(--gp-ink)}
+.gp-search-btn,.gp-voice-btn{border:0;background:var(--gp-forest);color:white;border-radius:9px;font-size:14px;font-weight:800;padding:0 13px;min-width:44px;min-height:48px;cursor:pointer}
+.gp-voice-btn{background:#eaf4ee;color:var(--gp-forest);font-size:20px;padding:0 9px}
+.gp-voice-controls{display:flex;align-items:center;gap:9px;margin-top:9px;font-size:12px;color:var(--gp-muted)}
+.gp-voice-controls select{font:inherit;padding:5px;border:1px solid var(--gp-line);border-radius:6px;background:white;color:var(--gp-ink)}
+.gp-helper{font-size:12px;color:var(--gp-muted);line-height:1.45;margin:9px 0 12px}
+.gp-chip-row{display:flex;gap:7px;flex-wrap:wrap}
+.gp-chip{padding:8px 12px;min-height:40px;border:1px solid #ccdcd3;border-radius:100px;background:#f6faf7;color:var(--gp-forest);font-size:13px;font-weight:700;cursor:pointer}
+.gp-chip[aria-pressed="true"]{background:var(--gp-forest);border-color:var(--gp-forest);color:white}
+.gp-directory-links{display:flex;gap:8px 17px;flex-wrap:wrap;align-items:center;padding:15px 0 0}
+.gp-directory-links a{color:#f5e6c6;font-size:14px;font-weight:700;text-decoration:none;min-height:40px;display:flex;align-items:center}
+.gp-directory-links a:hover{text-decoration:underline}
+.gp-directory-area{padding:27px 0 22px;background:var(--gp-cream)}
+.gp-result-header{display:flex;align-items:flex-end;justify-content:space-between;gap:9px;margin-bottom:13px}
+.gp-result-header h2,.gp-explore-more h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.035em;line-height:1.16;margin:4px 0 5px;color:var(--gp-forest);font-family:Georgia,'Times New Roman',serif}
+.gp-count{font-size:13px;color:var(--gp-muted);margin:0}
+.gp-legend{display:flex;flex-wrap:wrap;gap:5px}
+.gp-badge{display:inline-flex;align-items:center;min-height:23px;padding:4px 7px;font-size:10px;font-weight:800;border-radius:5px;line-height:1.25;text-align:left}
+.gp-visited{background:#dceee1;color:#21533e}
+.gp-tip{background:#f5e5c3;color:#704910}
+.gp-unconfirmed{background:#eceeea;color:#495850}
+.gp-small{font-size:12px!important;line-height:1.5;color:var(--gp-muted);margin:9px 0 16px}
+.gp-results{display:grid;grid-template-columns:1fr;gap:10px}
+.gp-food-card{background:white;border:1px solid var(--gp-line);border-radius:14px;padding:15px;min-width:0;box-shadow:0 4px 12px #143d3508}
+.gp-food-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.gp-food-category{color:#896322;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.035em}
+.gp-food-name{font-size:19px;line-height:1.2;color:var(--gp-forest);margin:0 0 4px;overflow-wrap:anywhere}
+.gp-food-dish{font-size:14px;font-weight:700;color:var(--gp-ink);margin:0 0 6px}
+.gp-food-area{font-size:13px;line-height:1.4;color:var(--gp-muted);margin:0 0 12px;overflow-wrap:anywhere}
+.gp-food-note{font-size:13px;line-height:1.55;color:var(--gp-muted);margin:7px 0;overflow-wrap:anywhere}
+.gp-food-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.gp-map-action,.gp-cta{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;background:var(--gp-forest);color:white!important;font-size:13px;font-weight:750;padding:8px 13px;border-radius:8px}
+.gp-secondary-action{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--gp-line);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;text-decoration:none}
+.gp-map-pending{font-size:12px;color:var(--gp-muted);font-style:italic}
+.gp-card-detail{margin:0!important;padding:8px 0 0!important;border:0!important;border-top:1px solid var(--gp-line)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;font-size:12px}
+.gp-card-detail>summary{cursor:pointer;color:var(--gp-emerald);min-height:36px;font-weight:750;padding:4px 0}
+.gp-facts{display:grid;grid-template-columns:70px 1fr;gap:3px 8px;font-size:12px;margin:10px 0 0;color:var(--gp-muted)}
+.gp-facts dt{font-weight:800;color:var(--gp-ink)}
+.gp-facts dd{margin:0}
+.gp-text-btn,.gp-more{background:white;border:1px solid #a4bdae;border-radius:9px;color:var(--gp-forest);font:inherit;font-size:13px;font-weight:800;padding:10px 14px;min-height:44px;cursor:pointer}
+.gp-more{width:100%;margin:16px 0 3px}
+.gp-empty{padding:20px;background:white;border:1px dashed #a8bdb1;border-radius:14px}
+.gp-empty h3{margin:0;color:var(--gp-forest)}
+.gp-empty p{font-size:14px;margin:7px 0 10px;color:var(--gp-muted)}
+.gp-lead-panel,.gp-fold{background:white!important;margin:15px 0!important;border:1px solid var(--gp-line)!important;border-radius:13px!important;padding:0!important}
+.gp-lead-panel>summary,.gp-fold>summary{list-style:none;display:grid;gap:2px;position:relative;padding:15px 37px 15px 16px;cursor:pointer;color:var(--gp-forest);font-weight:800;min-height:56px;font-size:16px}
+.gp-lead-panel>summary::-webkit-details-marker,.gp-fold>summary::-webkit-details-marker{display:none}
+.gp-lead-panel>summary:after,.gp-fold>summary:after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:400}
+.gp-lead-panel[open]>summary:after,.gp-fold[open]>summary:after{content:'−'}
+.gp-lead-panel>summary span:nth-child(2),.gp-fold>summary small{font-size:12px;font-weight:500;color:var(--gp-muted)}
+.gp-lead-panel>.gp-results{padding:0 12px 12px}
+.gp-lead-panel>p{padding:12px;margin:0}
+.gp-contribute{margin:20px 0 0;background:#eaf4ee;border:1px solid #d5e5da;border-radius:15px;padding:18px}
+.gp-contribute h3{font-size:18px;color:var(--gp-forest);margin:0 0 4px}
+.gp-contribute>p{font-size:14px;margin:6px 0 10px;color:var(--gp-muted)}
+.gp-explore-more{padding:21px 0 30px;background:#fff}
+.gp-explore-more>.gp-shell>p{font-size:14px;color:var(--gp-muted);margin:0 0 14px}
+.gp-fold>.section{padding:24px 15px}
+.gp-fold>.hub-start{padding:15px}
+.gp-fold>.home-hero{padding:25px 15px}
+.gp-fold>.gp-original-list{padding:15px 0}
+.gp-fold>.hero{padding:25px 15px}
+.gp-fold .wrap{min-width:0}
+.gp-header a:focus-visible,.gp-menu summary:focus-visible,.gp-discovery button:focus-visible,.gp-directory-area button:focus-visible,.gp-directory-area a:focus-visible,.gp-directory-area summary:focus-visible,.gp-fold summary:focus-visible{outline:3px solid #b98737;outline-offset:3px}
+@media(min-width:650px){body .gp-header .site-nav{padding:10px 22px}.gp-shell{padding:0 24px}.gp-discovery{padding:45px 0 30px}.gp-search-panel{padding:20px;max-width:900px}.gp-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gp-chip{min-height:44px}.gp-food-card{padding:19px}}
+@media(min-width:1000px){.gp-results{grid-template-columns:repeat(3,minmax(0,1fr))}.gp-discovery{padding:55px 0 35px}.gp-directory-area{padding-top:35px}}
+@media(max-width:360px){.gp-shell{padding:0 12px}.gp-search-panel{padding:11px}.gp-search-btn{padding:0 10px}.gp-chip{padding:7px 9px}.gp-food-meta{align-items:flex-start}}
+
+body:has(.gp-discovery) main#main-content{padding:0}
