@@ -11,7 +11,7 @@ This development branch updates the website structure and preserves the anonymiz
 - Hirer–Relief Log: separate mobile beta under development; no shared secure accounts or photo persistence yet.
 - SG–MY Journey Planner: planning, potentially related to MySG.
 - #FightEczema: educational experience-sharing, not medical advice.
-- #PHVDriversAI, #MuslimMortgageMatters and #MoveToMalaysia: proposed engagement topics.
+- #PHVDriversAI and #MoveToMalaysia: proposed engagement topics.
 - Connect: informational only; no form, CRM, analytics or personal-data collection.
 
 ## Repository and deployment

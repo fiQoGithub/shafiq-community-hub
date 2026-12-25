@@ -19,6 +19,6 @@ jobs:
           assert 'A public version is not yet available' not in s
           assert 'Actual driver records and financial settlements remain private' in s
           assert s.count('id="hirer-relief-log"')==1
-          assert 'id="spotlight-001"' in s and 'id="eczema-archive"' in s and 'id="muslim-mortgage-matters"' in s
+          assert 'id="spotlight-001"' in s and 'id="eczema-archive"' in s
           print('PASS: beta link and existing Spotlight stories preserved.')
           PY

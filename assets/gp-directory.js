@@ -92,6 +92,30 @@ if(Speech){
  }catch{hint.textContent='Voice search unavailable. Type your search instead.';el('gp-voice').disabled=false;}
  });
 }
+function setupBusiness(){
+ const box=el('gp-biz-query');if(!box)return;
+ const cards=[...document.querySelectorAll('.gp-business-card')],chips=[...document.querySelectorAll('#gp-biz-categories .gp-chip')];
+ let selected='All',limit=4;
+ const knownWords=new Set('where can i find near in around at want to the a an is going get please looking for search me us nak mahu cari mana kat dekat di sekitar kedai yang ada dengan gelang patah gp'.split(' '));
+ function updateBiz(){
+  const words=norm(box.value).split(' ').filter(t=>t&&!knownWords.has(t));
+  const matches=cards.filter(card=>(selected==='All'||card.dataset.businessCategory===selected)&&words.every(t=>norm(card.textContent+' '+card.dataset.keywords+' '+card.dataset.businessCategory).includes(t)));
+  cards.forEach(card=>card.hidden=!matches.slice(0,limit).includes(card));
+  chips.forEach(chip=>chip.setAttribute('aria-pressed',String(chip.dataset.value===selected)));
+  el('gp-biz-count').textContent='Showing '+Math.min(limit,matches.length)+' of '+matches.length+' matching business'+(matches.length===1?'':'es');
+  el('gp-biz-more').hidden=matches.length<=limit;
+  el('gp-biz-empty').hidden=matches.length!==0;
+  el('gp-biz-reset').hidden=!box.value.trim()&&selected==='All';
+ }
+ box.addEventListener('input',()=>{limit=4;updateBiz();});
+ el('gp-biz-form').addEventListener('submit',e=>{e.preventDefault();limit=4;updateBiz();el('gp-biz-results').scrollIntoView({block:'start'});});
+ chips.forEach(c=>c.addEventListener('click',()=>{selected=c.dataset.value;limit=4;updateBiz();}));
+ el('gp-biz-more').addEventListener('click',()=>{limit+=4;updateBiz();});
+ el('gp-biz-reset').addEventListener('click',()=>{selected='All';limit=4;box.value='';updateBiz();box.focus();});
+ function activateBusinessAnchor(){const hash=location.hash.slice(1);if(hash==='kampung-barber'||hash==='gp-group-2'){selected=hash==='kampung-barber'?'Barber':'All';limit=cards.length;updateBiz();}else if(hash==='gp-group-1'){selected='Shopping';limit=cards.length;updateBiz();}}
+ updateBiz();activateBusinessAnchor();window.addEventListener('hashchange',activateBusinessAnchor);
+}
+setupBusiness();
 function revealHash(){
  if(!location.hash)return;
  let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}

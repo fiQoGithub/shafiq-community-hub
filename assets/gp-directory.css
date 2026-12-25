@@ -88,3 +88,18 @@ body .gp-header .site-brand{font-size:14px;white-space:nowrap}
 @media(max-width:360px){.gp-shell{padding:0 12px}.gp-search-panel{padding:11px}.gp-search-btn{padding:0 10px}.gp-chip{padding:7px 9px}.gp-food-meta{align-items:flex-start}}
 
 body:has(.gp-discovery) main#main-content{padding:0}
+
+/* Lean two-directory navigation */
+.gp-primary-tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.gp-primary-tabs a{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border-radius:8px;border:1px solid #81aa96;color:white;text-decoration:none;font-size:14px;font-weight:800}
+.gp-primary-tabs a.gp-active{background:var(--gp-gold);border-color:var(--gp-gold);color:var(--gp-forest)}
+.gp-business-section{background:#fff;border-top:1px solid var(--gp-line)}
+.gp-business-section h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.035em;line-height:1.16;margin:4px 0 5px;color:var(--gp-forest);font-family:Georgia,'Times New Roman',serif}
+#gp-biz-form{max-width:730px;margin:0 0 10px}
+#gp-biz-categories{margin-bottom:15px}
+.gp-business-results{list-style:none;padding:0;margin:0}
+.gp-business-card>p:not(.gp-food-category):not(.gp-food-area){font-size:14px;color:var(--gp-muted);margin:7px 0}
+.gp-business-card a{font-weight:750;font-size:13px;display:inline-flex;align-items:center;min-height:44px;margin-right:10px}
+.gp-business-owner{padding-top:14px;margin-top:7px;border-top:1px solid var(--gp-line);font-size:14px;color:var(--gp-muted)}
+.gp-archive-link{padding:15px 22px}
+#more-from-shafiq .section{padding:21px 16px}
