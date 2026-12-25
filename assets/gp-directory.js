@@ -64,7 +64,7 @@ function update(){
  const totalNames=docs.filter(r=>r.kind==='named').length,totalLeads=docs.length-totalNames;
  el('gp-count').textContent=(q.trim()||category!=='All food')?named.length+' named match'+(named.length===1?'':'es')+' · '+leads.length+' discovery lead'+(leads.length===1?'':'s'):'Showing '+Math.min(limit,named.length)+' of '+totalNames+' named leads · '+totalLeads+' still to identify';
  el('gp-clear').hidden=!q.trim()&&category==='All food';
- document.querySelectorAll('.gp-chip').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.category===category)));
+ document.querySelectorAll('#gp-categories .gp-chip').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.category===category)));
  if((q.trim()||category!=='All food')&&leads.length)el('gp-lead-panel').open=true;
  else if(!q.trim()&&category==='All food')el('gp-lead-panel').open=false;
 }
