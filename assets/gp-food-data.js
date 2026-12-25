@@ -21,6 +21,14 @@ window.GP_FOOD_DATA = [
       {
         "url": "https://www.facebook.com/usopnasikerabu/",
         "label": "Owner’s Facebook"
+      },
+      {
+        "url": "https://vt.tiktok.com/ZStJdfuCq/",
+        "label": "Watch Shafiq’s TikTok visit"
+      },
+      {
+        "url": "https://fiqogithub.github.io/shafiq-community-hub/preview-usop.html?place=usop-nasi-kerabu",
+        "label": "Video-linked listing preview"
       }
     ],
     "kind": "named",
