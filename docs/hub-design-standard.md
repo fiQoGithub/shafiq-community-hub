@@ -1,4 +1,4 @@
-# SHAFIQ Community Hub — interface standard v1.0
+# SHAFIQ Community Hub — interface standard v1.1
 
 27 December 2026 · Existing GitHub Pages website · Mobile first
 
@@ -8,8 +8,8 @@
 - Use the `hub-standard` body class and the exact `hub-shell-header` and `hub-shell-footer` markup used by the homepage; adjust relative paths and aria-current for the relevant collection. The mobile menu is native HTML details/summary, usable even when JS is disabled.
 - Shafiq wordmark: shAfIq (uppercase A and I in gold). Forest #143d35, emerald #276b58, gold #d9b06c, cream #faf8f2, mint #eaf4ee, ink #172922, muted #54655e and line #d9e5dc.
 - Typography: system sans-serif, readable responsive headings, consistent rounding (14px), accessible focus and tap targets. Preserve meaningful page-specific content layouts, charts, videos, calculators and forms.
-- Primary navigation: Explore Malaysia, Property Talk, Second Link. Menu contains the remaining Hub sections. Footer includes core destinations, contact, privacy and the current TikTok profile.
-- Homepage features Property Talk and Second Link while retaining the Gelang Patah food search and business directory. Content Library links to the campaign.
+- Primary navigation, in order: Explore Malaysia, Second Link (an Explore Malaysia campaign with a direct shortcut), Property Talk (a separate learning resource). Menu contains the remaining Hub sections. Footer includes core destinations, contact, privacy and the current TikTok profile.
+- Homepage prioritizes Explore Malaysia, including Misi Makan, local business discovery, and the Second Link campaign. Property Talk remains accessible through its own navigation and library collection, without a featured homepage campaign card. Content Library links to the campaign.
 - Keep historical TikTok video URLs intact and use @shafiq.mysg for the current profile. Do not invent video links or publish private research responses.
 
 ## Release checklist
