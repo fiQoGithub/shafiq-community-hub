@@ -109,7 +109,7 @@ function setupVisitorTools(){
  function draft(){
   const type=el('gp-feedback-type').value,place=el('gp-feedback-place').value.trim(),message=el('gp-feedback-text').value.trim();
   if(!message){status.textContent='Please enter a message first.';el('gp-feedback-text').focus();return null;}
-  return {subject:'Explore Gelang Patah feedback: '+type,body:['Hi Shafiq,','',type,place?'Place: '+place:'',message,'','Sent from the Explore Gelang Patah guide.'].filter((x,i)=>x||i===1||i===5).join('\n')};
+  return {subject:'Explore Gelang Patah feedback ['+(window.HubCampaign?.label||'SOURCE-DIRECT')+']: '+type,body:['Hi Shafiq,','',type,place?'Place: '+place:'',message,'','Sent from the Explore Gelang Patah guide.',window.HubCampaign?.summary||'Channel label: SOURCE-DIRECT (untagged/unknown)'].filter((x,i)=>x||i===1||i===5).join('\n')};
  }
  form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=draft();if(!d)return;status.textContent='Your email draft should open. Review and send it yourself. Nothing has been sent by this website.';window.location.href='mailto:mohamed.shafiq@gmail.com?subject='+encodeURIComponent(d.subject)+'&body='+encodeURIComponent(d.body);});
  el('gp-feedback-copy').addEventListener('click',async()=>{if(!form.reportValidity())return;const d=draft();if(!d)return;const value='To: mohamed.shafiq@gmail.com\nSubject: '+d.subject+'\n\n'+d.body;

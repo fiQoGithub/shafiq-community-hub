@@ -32,6 +32,32 @@ function pages(dir=root) { return fs.readdirSync(dir,{withFileTypes:true}).flatM
      await page.locator('#gp-search-form button[type="submit"]').click();
      assert((await page.locator('#gp-results').innerText()).includes('Usop Nasi Kerabu'));
     }
+    if(width===390&&(file==='index.html'||file==='gelang-patah-makan.html')){
+     await page.goto(origin+file+'?utm_source=tiktok&utm_campaign=misi-makan#misi-makan-choice',{waitUntil:'domcontentloaded'});
+     assert.equal(await page.locator('#gp-choice-form input[type=radio]').count(),3);
+     await page.locator('#gp-choice-form input[value="Warung Pak Mus Kitchen"]').check();
+     await page.locator('#gp-choice-dish').fill('nasi goreng');
+     await page.locator('#gp-choice-form button[type=submit]').click();
+     assert.equal(await page.locator('#gp-choice-output').inputValue(),'Misi Makan #1: Warung Pak Mus Kitchen — try nasi goreng.');
+     await page.waitForFunction(()=>document.getElementById('gp-choice-status').textContent.includes('No vote has been submitted here'));
+     const vendorHref=await page.locator('.gp-directory-links a[href*="work-with-shafiq.html"]').getAttribute('href');
+     assert.equal(new URL(vendorHref).searchParams.get('utm_source'),'tiktok');
+     assert.equal(new URL(vendorHref).searchParams.get('utm_campaign'),'misi-makan');
+     await page.goto(origin+file+'?utm_source=unapproved&utm_campaign=unapproved',{waitUntil:'domcontentloaded'});
+     assert.equal(await page.evaluate(()=>window.HubCampaign.label),'SOURCE-DIRECT');
+     assert(!((await page.evaluate(()=>window.HubCampaign.summary)).includes('unapproved')));
+    }
+    if(width===390&&file==='work-with-shafiq.html'){
+     await page.goto(origin+file+'?utm_source=linkedin&utm_campaign=business-discovery',{waitUntil:'domcontentloaded'});
+     for(const [id,value] of Object.entries({owner:'Example owner',business:'Test business',offer:'Test offer',area:'Test area',contact:'test@example.invalid'}))await page.locator('#'+id).fill(value);
+     await page.locator('#interest').selectOption({label:'Business collaboration'});
+     await page.locator('#permission').check();
+     await page.locator('#copy-enquiry').click();
+     const draft=await page.locator('#inquiry-output').inputValue();
+     assert(draft.includes('Business enquiry [SOURCE-LINKEDIN]'));
+     assert(draft.includes('Campaign: business-discovery'));
+     assert(draft.includes('To: mohamed.shafiq@gmail.com'));
+    }
     if(width===390&&file==='second-link-community.html'){
      assert.equal(await page.locator('#monthly-time').innerText(),'66 h');
      assert.equal(await page.locator('#monthly-cost').innerText(),'RM 440.00');
@@ -55,6 +81,6 @@ function pages(dir=root) { return fs.readdirSync(dir,{withFileTypes:true}).flatM
    }
    await context.close();
   }
-  console.log('PASS: desktop, 390px and 320px common shell; directory and calculator smoke tests');
+  console.log('PASS: desktop, 390px and 320px common shell; directory, viewer choice, attribution, owner enquiry and calculator smoke tests');
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

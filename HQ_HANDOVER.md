@@ -18,3 +18,7 @@ Collect no identifiable health or children's data in prototype. No transfer of c
 
 ## Immediate validation
 Upload to GitHub, test mobile links and interactive controls, check accessibility, then create an authentic TikTok walkthrough describing only verified features. Iterate based on feedback. Maintain HQ as strategy authority.
+
+
+## Current direction — 27 December 2026 (supersedes prototype priorities above)
+Explore Malaysia first; Second Link under Explore Malaysia with a direct navigation shortcut; Property Talk remains an independent learning resource with promotion paused. Current TikTok handle @shafiq.mysg. Preserve the public Community Hub URL, common shell and existing tools. Claude and Dzulhilmi should use [the campaign playbook](EXPLORE_MALAYSIA_CAMPAIGN.md) and [the design standard](docs/hub-design-standard.md). The viewer-choice card prepares TikTok comments and does not store votes. Business owner enquiries use reviewed email drafts with allowlisted source labels, not a confirmed server-side CRM. VRM remains private and exploratory until contact consent and data handling are verified. Do not count likes as leads. No commercial or public transport arrangement is confirmed. Existing legacy programme notes above are historical, not a statement of current release status.

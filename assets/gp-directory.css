@@ -112,3 +112,25 @@ body:has(.gp-discovery) main#main-content{padding:0}
 @media(max-width:649px){.gp-discovery{padding:18px 0 15px}.gp-discovery h1{font-size:clamp(32px,10vw,43px);margin:5px 0 8px}.gp-discovery .gp-lead{font-size:15px;margin:0 0 12px}.gp-primary-tabs{margin-bottom:12px}.gp-primary-tabs a{padding:6px 11px}.gp-search-panel{padding:12px}.gp-chip-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:2px 1px 6px;max-width:100%;-webkit-overflow-scrolling:touch}.gp-chip-row .gp-chip{flex-shrink:0;min-height:44px}.gp-directory-links{gap:2px 12px;padding-top:8px}.gp-directory-links a{font-size:12px;line-height:1.3;min-height:44px}.gp-directory-area{padding:16px 0 20px}.gp-result-header{align-items:flex-start}.gp-result-actions{justify-content:flex-end}.gp-result-actions button{padding:7px 9px}.gp-food-card{padding:13px}.gp-saved-panel>summary{padding:12px 36px 12px 13px}.gp-card-tools{gap:5px}.gp-feedback-actions button{min-height:44px}}
 
 .gp-chip-hint{display:none}@media(max-width:649px){.gp-chip-hint{display:block;font-size:11px;color:var(--gp-muted);margin:0;}}
+
+/* Viewer-led Misi Makan: native form, comment preparation only. */
+.gp-choice{background:var(--gp-cream);padding:16px 0 0;scroll-margin-top:1rem}
+.gp-choice-panel{border:1px solid var(--gp-line);border-left:4px solid var(--gp-gold);border-radius:14px;background:#fff;padding:clamp(15px,3vw,24px);color:var(--gp-ink)}
+.gp-choice-panel .gp-overline{color:var(--gp-emerald);margin:0 0 4px}
+.gp-choice-panel h2{font-size:clamp(22px,4vw,30px);line-height:1.22;color:var(--gp-forest);margin:0 0 6px}
+.gp-choice-panel p{margin:7px 0 12px;font-size:14px;color:var(--gp-muted)}
+#gp-choice-form{display:grid;gap:9px}
+#gp-choice-form fieldset{min-width:0;border:0;margin:0;padding:0}
+#gp-choice-form legend,#gp-choice-form>label{font-weight:750;font-size:14px;margin:0 0 5px}
+.gp-choice-options{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gp-choice-options label{display:flex;align-items:center;gap:8px;border:1px solid var(--gp-line);border-radius:10px;padding:9px 10px;min-height:54px;cursor:pointer;font-size:13px;line-height:1.3;min-width:0}
+.gp-choice-options label:has(input:checked){background:#eaf4ee;border-color:var(--gp-emerald)}
+.gp-choice-options input{flex:none;width:18px;height:18px;accent-color:var(--gp-emerald);margin:0}
+.gp-choice-options small{display:block;color:var(--gp-muted);font-size:12px;margin-top:3px}
+#gp-choice-dish,#gp-choice-output{max-width:100%;width:100%;min-height:44px;border:1px solid #a4bdae;border-radius:8px;background:white;color:var(--gp-ink);padding:10px;font:inherit}
+.gp-choice-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.gp-choice-actions .gp-cta{border:0;cursor:pointer;min-height:44px}
+.gp-choice-actions .gp-text-btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.gp-choice-panel p.gp-small{font-size:12px;margin:0}
+.gp-choice-panel p.gp-choice-note{border-top:1px solid var(--gp-line);padding-top:10px;margin:12px 0 0;font-size:12px}
+@media(max-width:649px){.gp-choice-options{grid-template-columns:1fr}.gp-choice-options label{min-height:46px}}
