@@ -24,3 +24,6 @@ Page-specific content and integration logic remain the responsibility of the ind
 
 
 28 December 2026 · Ask Shafiq is the common enquiry centre with an online request form and optional tailored email fallback. Keep enquiry links and legacy redirects working; verify the public form and stored test response separately. Avoid implying bookings, payments, provider confirmation or automatic follow-up. Never expose the private response workbook or contact details in public source.
+
+## Personal brand portrait — 28 December 2026
+Use the approved navy, gold and white ShAfIQ branded portrait (`assets/shafiq-brand-avatar-20261228.webp`) at trust-focused touchpoints: homepage service entry, Ask Shafiq and Meet Shafiq. Preserve the existing compact wordmark and common navigation; do not replace destination-specific share graphics. Reuse the same unmodified supplied image across these placements, with explicit alt text and responsive sizes. Ask Shafiq and Meet Shafiq use the portrait as page-specific share metadata; platform caches/rendering may vary.

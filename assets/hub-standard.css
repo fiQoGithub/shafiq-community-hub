@@ -96,3 +96,17 @@ body.hub-standard main :is(.btn,.button,.cta,.gp-search-btn,.gp-secondary-action
 body.hub-standard main :is(.btn,.button,.cta) { white-space:normal; }
 body.hub-preview .modal { z-index:60; }
 body.hub-preview .toast { z-index:65; }
+
+/* Personal identity: use the portrait at trust-focused touchpoints, not the compact navigation. */
+.hub-owner-identity { display:flex; align-items:center; gap:clamp(12px,3vw,20px); min-width:0; }
+.hub-owner-identity>div { min-width:0; }
+.hub-owner-avatar { display:block; flex:none; aspect-ratio:1; object-fit:contain; border-radius:50%; background:#080f27; border:1px solid #c8a15a; max-width:100%; height:auto; }
+.hub-owner-avatar-compact { width:64px; }
+.hub-owner-avatar-service { width:112px; }
+.hub-owner-avatar-profile { width:144px; }
+.hub-owner-intro { margin-bottom:18px; }
+.hub-owner-intro p:last-child { margin-bottom:0; }
+.hub-owner-profile { margin-bottom:18px; }
+.hub-service-entry .hub-owner-identity { flex:1 1 300px; }
+@media(max-width:480px){ .hub-owner-avatar-compact { width:56px; } .hub-owner-avatar-service { width:84px; } .hub-owner-avatar-profile { width:96px; } .hub-owner-intro { align-items:flex-start; } .hub-owner-identity { gap:12px; } }
+@media print { .hub-owner-avatar { display:none; } }

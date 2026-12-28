@@ -15,3 +15,6 @@
 
 ## Release evidence
 A labelled synthetic submission on 28 December 2026 was received in the linked private response sheet; Google Forms sign-in limit and respondent result summary are off. Owner must continue reviewing messages manually. No payment, fulfilment, automatic provider notifications, accounts or customer-facing status tracking implemented. Do not publish a commercial service as confirmed before verification.
+
+## First-contact standard
+Acknowledge genuine requests personally and promptly through the customer's stated preferred contact method (where consent is present); use the existing details and do not require a second form. Ask only for missing information that affects fulfilment (e.g. party size, date/time, type of service). Check with the provider before quoting a price or confirming a slot. Record actual contact attempts, provider confirmations and outcomes privately. Send a clear confirmation only after both sides agree; ask for optional feedback after completion. Never identify a customer publicly or promote their story without permission.
