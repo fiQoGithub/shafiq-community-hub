@@ -6,7 +6,7 @@ const path = require('node:path');
 const root=path.join(__dirname,'..');
 function pages(dir=root) { return fs.readdirSync(dir,{withFileTypes:true}).flatMap(x=>x.name.startsWith('.')||x.name==='node_modules'?[]:x.isDirectory()?pages(path.join(dir,x.name)):x.name.endsWith('.html')&&x.name!=='gelang-patah.html'?[path.relative(root,path.join(dir,x.name)).replaceAll('\\','/')]:[]); }
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}: {})});
  const origin='http://127.0.0.1:8765/';
  try {
   for (const width of [1280,390,320]) {
@@ -40,7 +40,7 @@ function pages(dir=root) { return fs.readdirSync(dir,{withFileTypes:true}).flatM
      await page.locator('#gp-choice-form button[type=submit]').click();
      assert.equal(await page.locator('#gp-choice-output').inputValue(),'Misi Makan #1: Warung Pak Mus Kitchen — try nasi goreng.');
      await page.waitForFunction(()=>document.getElementById('gp-choice-status').textContent.includes('No vote has been submitted here'));
-     const vendorHref=await page.locator('.gp-directory-links a[href*="work-with-shafiq.html"]').getAttribute('href');
+     const vendorHref=await page.locator('.gp-directory-links a[href*="type=business"]').getAttribute('href');
      assert.equal(new URL(vendorHref).searchParams.get('utm_source'),'tiktok');
      assert.equal(new URL(vendorHref).searchParams.get('utm_campaign'),'misi-makan');
      await page.goto(origin+file+'?utm_source=unapproved&utm_campaign=unapproved',{waitUntil:'domcontentloaded'});
@@ -48,15 +48,36 @@ function pages(dir=root) { return fs.readdirSync(dir,{withFileTypes:true}).flatM
      assert(!((await page.evaluate(()=>window.HubCampaign.summary)).includes('unapproved')));
     }
     if(width===390&&file==='work-with-shafiq.html'){
-     await page.goto(origin+file+'?utm_source=linkedin&utm_campaign=business-discovery',{waitUntil:'domcontentloaded'});
-     for(const [id,value] of Object.entries({owner:'Example owner',business:'Test business',offer:'Test offer',area:'Test area',contact:'test@example.invalid'}))await page.locator('#'+id).fill(value);
+     await page.goto(origin+file+'?utm_source=linkedin&utm_campaign=business-discovery#enquiry',{waitUntil:'domcontentloaded'});
+     await page.waitForURL(/enquiry\.html/);
+     assert.equal(new URL(page.url()).searchParams.get('type'),'business');
+     assert.equal(new URL(page.url()).searchParams.get('utm_source'),'linkedin');
+    }
+    if(width===390&&file==='enquiry.html'){
+     await page.goto(origin+file+'?type=business&utm_source=linkedin&utm_campaign=business-discovery',{waitUntil:'domcontentloaded'});
+     assert.equal(await page.locator('#online-request').getAttribute('href'),'https://docs.google.com/forms/d/e/1FAIpQLSf4eNflkd7smzUkAboO-vVwEyNWW3pNK7eg8zMxCKWB8CAuVw/viewform');
+     assert.match(await page.locator('#online-context').innerText(),/Business introduction/);
+     await page.locator('#email-alternative summary').click();
+     assert(await page.locator('#business').isVisible());
+     for(const [id,value] of Object.entries({person:'Example owner',business:'Test business',offer:'Test offer',area:'Test area',contact:'test@example.invalid'}))await page.locator('#'+id).fill(value);
      await page.locator('#interest').selectOption({label:'Business collaboration'});
      await page.locator('#permission').check();
-     await page.locator('#copy-enquiry').click();
-     const draft=await page.locator('#inquiry-output').inputValue();
+     await page.locator('#copy').click();
+     const draft=await page.locator('#draft').inputValue();
      assert(draft.includes('Business enquiry [SOURCE-LINKEDIN]'));
      assert(draft.includes('Campaign: business-discovery'));
-     assert(draft.includes('To: mohamed.shafiq@gmail.com'));
+     assert(draft.includes('Reference: HUB-'));
+     await page.goto(origin+file+'?type=feedback&method=email',{waitUntil:'domcontentloaded'});
+     assert(await page.locator('#person').isDisabled());
+     await page.locator('#message').fill('Fictional test feedback');
+     await page.locator('#copy').click();
+     assert((await page.locator('#draft').inputValue()).includes('Fictional test feedback'));
+     assert(!(await page.locator('#draft').inputValue()).includes('Preferred contact:'));
+     await page.goto(origin+'index.html?topic=cik-anuar&utm_source=tiktok#connect',{waitUntil:'domcontentloaded'});
+     await page.waitForURL(/enquiry\.html/);
+     assert.equal(new URL(page.url()).searchParams.get('service'),'massage');
+     assert.match(await page.locator('#online-context').innerText(),/Mr Anwar/);
+     assert.deepEqual(errors,[],file+' JS errors during enquiry flow');
     }
     if(width===390&&file==='second-link-community.html'){
      assert.equal(await page.locator('#monthly-time').innerText(),'66 h');
@@ -81,6 +102,6 @@ function pages(dir=root) { return fs.readdirSync(dir,{withFileTypes:true}).flatM
    }
    await context.close();
   }
-  console.log('PASS: desktop, 390px and 320px common shell; directory, viewer choice, attribution, owner enquiry and calculator smoke tests');
+  console.log('PASS: desktop, 390px and 320px common shell; directory, viewer choice, attribution, online enquiry routing, legacy redirects, private email fallback and calculator smoke tests');
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

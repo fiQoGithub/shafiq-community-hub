@@ -134,3 +134,6 @@ body:has(.gp-discovery) main#main-content{padding:0}
 .gp-choice-panel p.gp-small{font-size:12px;margin:0}
 .gp-choice-panel p.gp-choice-note{border-top:1px solid var(--gp-line);padding-top:10px;margin:12px 0 0;font-size:12px}
 @media(max-width:649px){.gp-choice-options{grid-template-columns:1fr}.gp-choice-options label{min-height:46px}}
+
+/* Concierge entry: existing forest/gold palette, mobile-first. */
+.hub-service-entry{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 18px;padding:13px 16px;border:1px solid #81aa96;border-radius:12px;background:#143d35;color:#fff}.hub-service-entry strong{display:block;font-size:16px}.hub-service-entry span{display:block;font-size:13px;color:#dcebe3}.hub-service-entry a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:9px;background:#d9b06c;color:#143d35;text-decoration:none;padding:9px 15px;font-weight:800;white-space:nowrap}.gp-directory-links a.gp-service-link{color:#f5d99c;font-weight:800}.hub-service-entry a:focus-visible{outline:3px solid white;outline-offset:3px}@media(max-width:490px){.hub-service-entry a{width:100%}}

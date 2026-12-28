@@ -1,7 +1,7 @@
 name: Hub design and navigation checks
 on:
   push:
-    branches: [development/community-v1]
+    branches: [development/community-v1, review/unified-enquiries-20261228]
   workflow_dispatch:
 permissions:
   contents: read

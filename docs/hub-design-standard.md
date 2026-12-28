@@ -21,3 +21,6 @@
 6. Social publishing should link to the relevant direct Hub page where it adds value.
 
 Page-specific content and integration logic remain the responsibility of the individual modules. The common design standard is not a reason to replace working tools or change research data.
+
+
+28 December 2026 · Ask Shafiq is the common enquiry centre with an online request form and optional tailored email fallback. Keep enquiry links and legacy redirects working; verify the public form and stored test response separately. Avoid implying bookings, payments, provider confirmation or automatic follow-up. Never expose the private response workbook or contact details in public source.
