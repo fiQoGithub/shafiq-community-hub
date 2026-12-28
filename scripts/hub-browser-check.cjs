@@ -31,6 +31,12 @@ function pages(dir=root) { return fs.readdirSync(dir,{withFileTypes:true}).flatM
      await page.locator('#gp-query').fill('nasi kerabu');
      await page.locator('#gp-search-form button[type="submit"]').click();
      assert((await page.locator('#gp-results').innerText()).includes('Usop Nasi Kerabu'));
+     assert.equal(await page.locator('#gp-results .gp-food-card').count(),3);
+     assert(await page.locator('#food-usop-nasi-kerabu a.gp-map-action').isVisible());
+     assert(await page.locator('#food-usop-nasi-kerabu a').filter({hasText:'Watch the visit'}).isVisible());
+     assert(await page.evaluate(()=>!!(document.getElementById('directory-results').compareDocumentPosition(document.getElementById('misi-makan-choice'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+     assert(await page.evaluate(()=>!!(document.getElementById('gp-search-form').compareDocumentPosition(document.getElementById('directory-results'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+     const save=page.locator('#food-usop-nasi-kerabu button[data-save-key]');await save.click();assert.equal(await save.getAttribute('aria-pressed'),'true');await save.click();assert.equal(await save.getAttribute('aria-pressed'),'false');
     }
     if(width===390&&(file==='index.html'||file==='gelang-patah-makan.html')){
      await page.goto(origin+file+'?utm_source=tiktok&utm_campaign=misi-makan#misi-makan-choice',{waitUntil:'domcontentloaded'});
@@ -40,7 +46,8 @@ function pages(dir=root) { return fs.readdirSync(dir,{withFileTypes:true}).flatM
      await page.locator('#gp-choice-form button[type=submit]').click();
      assert.equal(await page.locator('#gp-choice-output').inputValue(),'Misi Makan #1: Warung Pak Mus Kitchen — try nasi goreng.');
      await page.waitForFunction(()=>document.getElementById('gp-choice-status').textContent.includes('No vote has been submitted here'));
-     const vendorHref=await page.locator('.gp-directory-links a[href*="type=business"]').getAttribute('href');
+     const vendorSelector=file==='index.html'?'.gp-support-owner a[href*="type=business"]':'.gp-directory-links a[href*="type=business"]';
+     const vendorHref=await page.locator(vendorSelector).getAttribute('href');
      assert.equal(new URL(vendorHref).searchParams.get('utm_source'),'tiktok');
      assert.equal(new URL(vendorHref).searchParams.get('utm_campaign'),'misi-makan');
      await page.goto(origin+file+'?utm_source=unapproved&utm_campaign=unapproved',{waitUntil:'domcontentloaded'});
