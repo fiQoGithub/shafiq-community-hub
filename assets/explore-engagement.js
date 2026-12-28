@@ -12,7 +12,7 @@ window.HubCampaign=Object.freeze({label,summary});
 /* Carry only allowlisted attribution into internal enquiry/feedback destinations. */
 for(const a of document.querySelectorAll('a[href]')){
  const u=new URL(a.getAttribute('href'),location.href);
- if(u.origin!==location.origin || !/\/(work-with-shafiq\.html|gelang-patah-makan\.html|index\.html|second-link-community\.html)$/.test(u.pathname))continue;
+ if(u.origin!==location.origin || !/\/(enquiry\.html|work-with-shafiq\.html|gelang-patah-makan\.html|index\.html|second-link-community\.html)$/.test(u.pathname))continue;
  if(source&&!u.searchParams.has('utm_source'))u.searchParams.set('utm_source',source);
  if(campaign&&!u.searchParams.has('utm_campaign'))u.searchParams.set('utm_campaign',campaign);
  if(source||campaign)a.href=u.href;
