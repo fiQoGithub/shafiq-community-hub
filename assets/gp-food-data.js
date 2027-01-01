@@ -239,24 +239,48 @@ window.GP_FOOD_DATA = [
   {
     "id": "restoran-mek-s-kitchen",
     "name": "Restoran Mek's Kitchen",
-    "dish": "Mee soto",
-    "category": "Noodles & soup",
+    "dish": "Thai-style seafood, mee celup, tomyam and rice dishes",
+    "category": "Seafood",
     "keywords": [
+      "thai",
+      "thai food",
+      "makanan thai",
+      "seafood",
+      "makanan laut",
+      "mee celup",
+      "mi celup",
+      "tomyam",
+      "tom yum",
+      "ikan siakap",
+      "nasi goreng",
       "mee soto",
       "mi soto",
       "noodles",
       "soup",
-      "sup"
+      "sup",
+      "denai nusantara",
+      "meks kitchen"
     ],
-    "area": "Location to confirm",
+    "area": "2 Jalan Denai 1, Taman Denai Nusantara, 81550 Gelang Patah",
     "status": "Community tip",
-    "note": "Recommended by a TikTok viewer. Confirm exact location and opening hours.",
-    "mapUrl": "",
-    "mapLabel": "",
-    "extras": [],
+    "note": "A TikTok viewer recommended Mek’s Kitchen for its Thai food on 2 January 2027. The earlier community tip mentioned mee soto; the public delivery menu confirms mee celup, tomyam and Thai-style seafood. Not yet visited by Shafiq. Check current dishes and opening hours before travelling.",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Restoran%20Mek%27s%20Kitchen%20Taman%20Denai%20Nusantara&query_place_id=ChIJ-9gLTWgL2jER_4iiWSXaFOI",
+    "mapLabel": "Open map listing",
+    "extras": [
+      {
+        "url": "https://www.foodpanda.my/restaurant/jp7g/meks-kitchen-thai-seafood-and-mee-celup-gelang-patah-jp7g",
+        "label": "View public menu (Foodpanda)"
+      }
+    ],
     "kind": "named",
     "hours": "Confirm before visiting",
-    "price": "Not confirmed"
+    "price": "Not confirmed",
+    "additionalCategories": [
+      "Noodles & soup",
+      "Main meals",
+      "Dinner & street food"
+    ],
+    "source": "Community tips · Dec 2026 and 2 Jan 2027; public map listing and Foodpanda menu checked 2 Jan 2027"
   },
   {
     "id": "kedai-laksa-utara-azie-tiptop",
